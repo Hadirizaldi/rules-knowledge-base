@@ -38,5 +38,6 @@ Universal security standards applied across all projects.
 - Avoid abandoned/unmaintained packages
 
 ---
+---
 
 *Source: rules-vault → synced to rules-knowledge-base via Obsidian Git*
