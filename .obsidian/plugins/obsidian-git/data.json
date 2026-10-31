@@ -1,0 +1,22 @@
+{
+  "commitMessage": "update rules from Obsidian",
+  "commitMessageFooter": "",
+  "autoCommitMessage": "update rules from Obsidian",
+  "autoCommitInterval": 5,
+  "autoPushInterval": 5,
+  "autoPullInterval": 0,
+  "autoPullOnBoot": true,
+  "disablePush": false,
+  "pullBeforePush": true,
+  "disablePopups": true,
+  "listChangedFilesInMessageBody": false,
+  "showStatusBar": true,
+  "updateSubmodules": false,
+  "syncMethod": "merge",
+  "gitPath": "",
+  "basePath": "/home/megatorn/.claude/shared-rules/rules-knowledge-base",
+  "autoCommitVault": true,
+  "customMessageOnAutoCommit": false,
+  "customMessageOnAutoCommitFormat": "auto-update: {date}",
+  "autoBackupAfterInit": true
+}
