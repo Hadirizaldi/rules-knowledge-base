@@ -14,7 +14,7 @@
   "updateSubmodules": false,
   "syncMethod": "merge",
   "gitPath": "",
-  "basePath": "/home/megatorn/.claude/shared-rules/rules-knowledge-base",
+  "basePath": "",
   "autoCommitVault": true,
   "customMessageOnAutoCommit": false,
   "customMessageOnAutoCommitFormat": "auto-update: {date}",
