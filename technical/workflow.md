@@ -22,6 +22,17 @@ type(scope): description
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`
 
+## Knowledge Contribution Gate
+
+Apa pun yang masuk ke vault (`patterns/`, `technical/`, `personal/`) wajib lewat gate ini. Berlaku juga untuk agent (architect/coder/reviewer).
+
+1. **Diskusi dulu** — tentukan tujuan, scope, dan mengapa dibutuhkan. Jangan langsung tulis file.
+2. **Riset** — cari sumber otoritatif (dokumentasi resmi, paper, buku) + kritik/kontra-pattern. Validasi, jangan dogma.
+3. **Tulis** — baru setelah (1) dan (2). Format: pendek, opinionated, ada kapan pakai DAN kapan hindari (pros/cons seimbang).
+4. **Validasi lintas project** — pastikan applicable umum, bukan one-off task.
+
+Jangan menambah file tutorial dasar (apa itu JOIN/Index) — agent frontier sudah tahu, cukup rujuk ke standar/decision.
+
 ## Code Review
 
 - All changes via PR
