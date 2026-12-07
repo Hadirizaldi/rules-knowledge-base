@@ -1,15 +1,11 @@
-# Testing Standards
+# Testing Standards (Core)
 
 Universal testing standards applied across all projects.
-
-## Test Pyramid
-
-- **Unit tests** (70%) — Fast, isolated, test single functions
-- **Integration tests** (20%) — Test component interactions, DB, APIs
-- **E2E tests** (10%) — Critical user flows, real environment
+Always loaded. Pyramid, folder structure, tools: `technical/path-scoped/testing-detail.md` (loaded when test files are touched).
 
 ## Principles
 
+- Unit tests for business logic; integration tests for external dependencies
 - Test behavior, not implementation
 - Deterministic — same input = same output
 - Independent — no shared state between tests
@@ -21,24 +17,6 @@ Universal testing standards applied across all projects.
 - API handlers: 80%+
 - Critical paths: 100%
 - Overall: 70% minimum
-
-## Test Structure
-
-```
-tests/
-├── unit/
-│   └── service/
-├── integration/
-│   └── api/
-└── e2e/
-    └── user-flows/
-```
-
-## Tools
-
-- Unit: Vitest, Jest, pytest, cargo test
-- Integration: Testcontainers, Postman MCP / Newman
-- E2E: Playwright MCP, Cypress
 
 ---
 

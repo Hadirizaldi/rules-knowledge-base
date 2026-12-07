@@ -28,10 +28,7 @@ Universal coding standards applied across all projects.
 
 ## Testing
 
-- Unit tests for business logic
-- Integration tests for external dependencies
-- Test behavior, not implementation
-- Coverage target: critical paths 80%+
+See `technical/testing.md` (single source for testing rules and coverage targets).
 
 ---
 
