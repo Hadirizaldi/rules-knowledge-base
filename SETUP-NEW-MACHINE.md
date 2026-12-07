@@ -11,6 +11,25 @@ Semua konfigurasi Claude ada di vault ini — `~/.claude/` hanya berisi link ke 
 
 ---
 
+## Untuk AI Agent (Claude / AI lain yang menjalankan setup ini)
+
+User sudah clone vault ke `~/rules-knowledge-base` lalu meminta kamu menjalankan setup. Ikuti persis:
+
+1. Pastikan vault ada di `~/rules-knowledge-base` (bukan lokasi lain). Jika tidak ada → STOP, minta user clone dulu.
+2. Jalankan `bash ~/rules-knowledge-base/claude/setup.sh` (Windows: dari Git Bash). Laporkan output-nya apa adanya.
+3. **Token:** JANGAN minta, baca, tampilkan, atau tulis `ANTHROPIC_AUTH_TOKEN`. Minta user mengisi `<FILL_IN_TOKEN>` di `~/.claude/settings.json` sendiri.
+4. **Plugin:** cek sintaks perintah install plugin yang berlaku (`claude --help` / dokumentasi) sebelum menjalankan. Contoh di bagian 4 belum tentu sesuai versi terbaru.
+5. **Verifikasi:** `ls -la ~/.claude` → `rules` dan `agents` harus berupa link (`->`) ke vault; `cat ~/.claude/CLAUDE.md` harus berisi `@~/rules-knowledge-base/claude/CLAUDE.md`.
+6. Beri tahu user: rule dan agent baru berlaku di **sesi Claude Code baru**.
+
+Larangan:
+- **JANGAN** `rm -rf ~/.claude/rules/*` atau `~/.claude/agents/*` — itu menghapus file asli di vault. Untuk melepas link: `rmdir` (Windows) / `rm` tanpa `-r` (Linux/macOS), atau cukup jalankan ulang `setup.sh`.
+- **JANGAN** edit file lewat `~/.claude/rules|agents` — edit di vault.
+- **JANGAN** commit `~/.claude/settings.json` atau file apa pun yang berisi token.
+- **JANGAN** ubah isi vault (rules, agents, CLAUDE.md) sebagai bagian dari setup.
+
+---
+
 ## 1. Clone Vault — lokasi WAJIB `~/rules-knowledge-base`
 
 Semua `@import` memakai path `@~/rules-knowledge-base/...`, jadi lokasinya harus sama di semua device.
@@ -18,6 +37,10 @@ Semua `@import` memakai path `@~/rules-knowledge-base/...`, jadi lokasinya harus
 ```bash
 git clone git@github.com:Hadirizaldi/rules-knowledge-base.git ~/rules-knowledge-base
 ```
+
+> [!note] Host SSH
+> Jika SSH config memakai alias (mis. `github-personal`), ganti `github.com` dengan alias tersebut.
+> Setelah clone, bisa minta Claude: *"Baca `~/rules-knowledge-base/SETUP-NEW-MACHINE.md` dan jalankan setup-nya. Token saya isi sendiri."*
 
 ## 2. Jalankan Setup
 
