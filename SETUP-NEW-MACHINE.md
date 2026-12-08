@@ -17,7 +17,7 @@ User sudah clone vault ke `~/rules-knowledge-base` lalu meminta kamu menjalankan
 
 1. Pastikan vault ada di `~/rules-knowledge-base` (bukan lokasi lain). Jika tidak ada → STOP, minta user clone dulu.
 2. Jalankan `bash ~/rules-knowledge-base/claude/setup.sh` (Windows: dari Git Bash). Laporkan output-nya apa adanya.
-3. **Token:** JANGAN minta, baca, tampilkan, atau tulis `ANTHROPIC_AUTH_TOKEN`. Minta user mengisi `<FILL_IN_TOKEN>` di `~/.claude/settings.json` sendiri.
+3. **Token:** JANGAN minta, baca, tampilkan, atau tulis `ANTHROPIC_AUTH_TOKEN` maupun `CONTEXT7_API_KEY`. Minta user mengisi `<FILL_IN_TOKEN>` dan `<FILL_IN_CONTEXT7_KEY>` di `~/.claude/settings.json` sendiri.
 4. **Plugin:** cek sintaks perintah install plugin yang berlaku (`claude --help` / dokumentasi) sebelum menjalankan. Contoh di bagian 4 belum tentu sesuai versi terbaru.
 5. **Verifikasi:** `ls -la ~/.claude` → `rules` dan `agents` harus berupa link (`->`) ke vault; `cat ~/.claude/CLAUDE.md` harus berisi `@~/rules-knowledge-base/claude/CLAUDE.md`.
 6. Beri tahu user: rule dan agent baru berlaku di **sesi Claude Code baru**.
@@ -60,6 +60,8 @@ Link = junction di Windows (tanpa admin), symlink di Linux/macOS.
 ## 3. Isi Token
 
 Edit `~/.claude/settings.json`, ganti `<FILL_IN_TOKEN>` dengan auth token. Sesuaikan `ANTHROPIC_BASE_URL` jika proxy berbeda.
+
+Ganti juga `<FILL_IN_CONTEXT7_KEY>` dengan API key Context7 (dashboard: context7.com), atau hapus baris itu jika tidak pakai key. Jangan biarkan placeholder — akan terkirim sebagai key. Context7 cukup dari plugin; jangan tambah MCP server `context7` terpisah (duplikat tool, boros token).
 
 > [!warning] Jangan commit `settings.json`. Yang ada di vault hanya `settings.example.json` tanpa token.
 
