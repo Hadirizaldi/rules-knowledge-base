@@ -2,6 +2,7 @@
 date: YYYY-MM-DD
 decision: [Short decision title]
 status: proposed | accepted | superseded
+area: [feature folder name, e.g. generate-document]
 ---
 
 ## Context

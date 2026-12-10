@@ -2,6 +2,7 @@
 date: 2026-12-10
 decision: Generate & tulis dokumen final sebelum transaction; transaction hanya query DB
 status: accepted
+area: generate-document
 tags: [skyayda, adr, generate-document]
 ---
 

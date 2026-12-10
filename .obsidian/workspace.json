@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
+                "file": "claude/skills/harvest-lessons/SKILL.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-lampiran-preview-cache"
+              "title": "SKILL"
             }
           }
         ]
@@ -187,17 +187,25 @@
   },
   "active": "4e90457b8f9dfb3c",
   "lastOpenFiles": [
+    "languages/csharp/core.md",
+    "claude/CLAUDE.md",
+    "claude/skills/harvest-lessons/SKILL.md",
+    "claude/skills/vault-doc/SKILL.md",
+    "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
     "projects/skyayda/generate-document/general-flow.md",
+    "claude/skills/harvest-lessons",
+    "claude/skills/vault-doc",
+    "claude/skills",
+    "projects/skyayda/decisions/sedxrn1P2",
+    "projects/skyayda/decisions/sedePi1GX",
+    "projects/skyayda/decisions/sedweFa4r",
+    "projects/skyayda/decisions/sedT869qL",
+    "projects/skyayda/decisions/sedLQHbrE",
+    "patterns/sedUEalBZ",
+    "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
     "projects/skyayda/decisions/0004-nama-file-baru-setiap-edit.md",
     "projects/skyayda/worklog/archive/sedVU86IM",
-    "projects/skyayda/worklog/archive/sedO2EfqA",
-    "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
-    "projects/skyayda/worklog/archive",
-    "projects/skyayda/worklog/sedeAKPDi",
-    "projects/skyayda/decisions/sedMiOLYP",
-    "projects/skyayda/decisions/sedl7bgr4",
     "projects/skyayda/generate-document/documents/lampiran.md",
-    "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
     "projects/skyayda/decisions/0002-cache-sidik-jari-dari-model.md",
     "projects/skyayda/worklog/2026-12-lampiran-preview-cache.md",
     "projects/skyayda/_index.md",
@@ -205,23 +213,16 @@
     "templates/adr-template.md",
     "learning/postgres-fdw-join-pushdown.md",
     "technical/lesson-capture.md",
-    "projects/skyayda/worklog",
-    "projects/skyayda/decisions/0001-generate-sebelum-transaction.md.tmp.33848.c6de047a72c7",
     "Untitled.canvas",
     "projects/skyayda/decisions/_index.md",
     "projects/skyayda/decisions/0005-pembersihan-cache-temp.md",
     "projects/skyayda/decisions/0003-tanggal-dokumen-createdate-wib.md",
-    "projects/skyayda/generate-document/general-flow.md.tmp.33848.430b2c4a54f5",
-    "projects/skyayda/decisions",
     "projects/skyayda/generate-document/_index.md",
     "lampiran.md",
     "projects/skyayda/generate-document/lampiran.md",
     "SETUP-NEW-MACHINE.md",
     "technical/path-scoped/testing-detail.md",
     "technical/path-scoped/sql-standards-detail.md",
-    "claude/CLAUDE.md",
-    "claude/rules/sql-standards.md",
-    "technical/path-scoped/testing.md",
-    "claude/rules/zz-import-test.md"
+    "claude/rules/sql-standards.md"
   ]
 }

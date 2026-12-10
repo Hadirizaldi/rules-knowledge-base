@@ -2,6 +2,7 @@
 date: 2026-12-10
 decision: Tanggal dokumen = CreateDate (tanggal dibuat) dalam WIB
 status: accepted
+area: generate-document
 tags: [skyayda, adr, generate-document]
 ---
 

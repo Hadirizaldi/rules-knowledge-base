@@ -2,6 +2,7 @@
 date: 2026-12-10
 decision: 1x generate dipakai Preview & Simpan via cache {ApiId}_{hash}; hanya preview terakhir per dokumen yang disimpan
 status: accepted
+area: generate-document
 tags: [skyayda, adr, generate-document]
 ---
 

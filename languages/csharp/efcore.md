@@ -1,3 +1,9 @@
+---
+paths:
+  - "**/*DbContext*.cs"
+  - "**/Migrations/**"
+---
+
 # EF Core Best Practices
 
 > Baseline: EF Core 8 / .NET 8. Version-specific features tagged.

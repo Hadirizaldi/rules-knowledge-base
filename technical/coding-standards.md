@@ -10,6 +10,7 @@ Universal coding standards applied across all projects.
 - **DRY** — Extract shared logic, single source of truth
 - **Fail fast** — Validate early, return early, guard clauses
 - **Least surprise** — Follow existing project conventions
+- **Separation of Concerns** — Controller = HTTP, Service = business logic, Repository = data access. Don't mix layers.
 
 ## Code Style
 
@@ -21,7 +22,7 @@ Universal coding standards applied across all projects.
 
 ## Error Handling
 
-- Don't swallow exceptions silently
+- Don't swallow exceptions silently — if you catch: log, return a meaningful message, or rethrow
 - Only try-catch at boundaries (controller, external API)
 - Validate inputs at entry point, not deep in business logic
 - Return meaningful error messages

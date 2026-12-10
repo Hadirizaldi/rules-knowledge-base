@@ -2,6 +2,7 @@
 date: 2026-12-10
 decision: Pembersihan Temp/{JenisDok} sebagai jaring pengaman - saat Preview/Simpan, maks 1x/jam/pod, file tak dipakai > 1 hari
 status: accepted
+area: generate-document
 tags: [skyayda, adr, generate-document]
 ---
 

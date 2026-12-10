@@ -1,6 +1,12 @@
+---
+paths:
+  - "**/*.cs"
+---
+
 # C# Best Practices
 
 > Baseline: C# 12 / .NET 8. Version-specific features tagged with (C# XX+).
+> Existing project conventions win over these defaults (Least surprise) — apply them to new code only, don't rewrite existing code.
 
 ## Naming (dotnet/runtime convention)
 
@@ -32,6 +38,11 @@
 - `CancellationToken` on every async public method
 - Never `Task.Run` + immediate `await` — pointless thread pool scheduling
 - Never mix sync and async in the same call chain
+
+## Transactions & Connections (Dapper / EF / ADO.NET)
+
+- Inside an open transaction or connection: DB queries only. No file generation, HTTP calls, or push notifications — do them before (or after commit), otherwise the connection sits "idle in transaction" holding locks and pool slots.
+- Need atomicity with a file? Write the file before the transaction, on failure rollback + delete the file.
 
 ## Error Handling
 

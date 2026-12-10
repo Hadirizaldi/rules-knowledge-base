@@ -1,3 +1,11 @@
+---
+paths:
+  - "**/Controllers/**"
+  - "**/Startup.cs"
+  - "**/Program.cs"
+  - "**/Middleware*/**"
+---
+
 # ASP.NET Core Best Practices
 
 > Baseline: ASP.NET Core / .NET 8. Version-specific features tagged.

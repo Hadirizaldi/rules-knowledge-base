@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 - Path: `ITemplatePathResolver` / `IGeneratedPathResolver` (config `DocumentStorage:TemplateRoot` / `GeneratedRoot`).
-- API kirim nama file saja ke converter → API & converter wajib share volume `Generated/`. Folder (`PdfPath`) dikirim dengan pemisah `/` (valid di Windows & Linux).
+- API kirim nama file saja ke converter → API & converter wajib share volume `Generated/` (`skyayda-volume`; converter hardcode `/app/Generated`, hanya mount path sisi API boleh beda). Folder (`PdfPath`) dikirim dengan pemisah `/` (valid di Windows & Linux).
 - Preview dokumen lama: `Generated/Temp`; `ConverterPDFAPI` menghapus PDF bila `pdfPath == "Temp"` (nilai `"Temp/{JenisDok}"` tidak kena → dipakai cache).
 - Download/View hanya membaca file dari kolom `filename`; tidak generate.
 
@@ -54,6 +54,8 @@ Dampak: durasi soffice = durasi connection "idle in transaction" bila generate d
 
 ## Status per dokumen (audit Dapper 2026-12-09)
 
+Hasil audit: 9 TX-HOLD, 3 CONN-HOLD, 29 OK (fokus Dapper; EF tidak diaudit). CONN-HOLD = kerja non-DB saat connection terbuka tanpa TX.
+
 | Dokumen | Generate terjadi di | Kategori | Detail |
 |---|---|---|---|
 | Lampiran | Service, SEBELUM TX, via cache | OK (pola target) | [[projects/skyayda/generate-document/documents/lampiran\|lampiran]] |
@@ -62,6 +64,8 @@ Dampak: durasi soffice = durasi connection "idle in transaction" bila generate d
 | ProposeAyda ZipAllFile | Service, di dalam TX (tx tanpa `using`) | TX-HOLD | — |
 | FirebaseNotification SendNotificationAsync(dto) | Push Firebase di dalam TX | TX-HOLD | — |
 | AydaMaintenance Approval / MRPK Create / AydaLunas DecideApproval | File IO ringan di dalam TX | TX-HOLD ringan | — |
+| ORS42 writer file `.txt` (2 tempat) | Tulis file saat connection terbuka | CONN-HOLD | — |
+| Writer file GEFU (tidak dipakai / dead code) | Tulis file saat connection terbuka | CONN-HOLD | — |
 | InternalMemo, MRPK, ORS42, RepaymentOTP, SalesMemo | Controller, setelah commit | OK (hanya MRPK punya kompensasi) | — |
 
 Penerapan pola ke dokumen selain Lampiran BELUM diverifikasi (mis. apakah semua tag bisa dibangun sebelum TX).

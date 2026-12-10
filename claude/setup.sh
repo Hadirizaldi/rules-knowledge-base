@@ -54,6 +54,15 @@ write_claude_md_stub() {
   echo "  CLAUDE.md -> $stub"
 }
 
+# ~/.claude/rules is a real folder holding one link per rule source (path-scoped rules).
+link_rules() {
+  local target="$CLAUDE_DIR/rules"
+  [ -L "$target" ] && clear_target "$target"  # old layout: rules was a single link
+  mkdir -p "$target"
+  link_dir "$VAULT/technical/path-scoped" "$target/general"
+  link_dir "$VAULT/languages/csharp" "$target/csharp"
+}
+
 copy_settings_template() {
   local target="$CLAUDE_DIR/settings.json"
   if [ -e "$target" ]; then
@@ -70,8 +79,9 @@ main() {
 
   echo "Setting up $CLAUDE_DIR from $VAULT"
   write_claude_md_stub
-  link_dir "$VAULT/technical/path-scoped" "$CLAUDE_DIR/rules"
+  link_rules
   link_dir "$VAULT/claude/agents" "$CLAUDE_DIR/agents"
+  link_dir "$VAULT/claude/skills" "$CLAUDE_DIR/skills"
   copy_settings_template
   echo "Done. Start a new Claude Code session to load the config."
 }
