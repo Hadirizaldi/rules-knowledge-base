@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "ea24fae545d3e042",
+        "id": "24cc8e47c3587ec0",
         "type": "tabs",
         "children": [
           {
-            "id": "49b30847a169dc80",
+            "id": "4e90457b8f9dfb3c",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "projects/skyayda/worklog/2026-12-lampiran-preview-cache.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "2026-12-lampiran-preview-cache"
             }
           }
         ]
@@ -181,18 +185,25 @@
       "bases:Create new base": false
     }
   },
-  "active": "6acbc38af442443d",
+  "active": "4e90457b8f9dfb3c",
   "lastOpenFiles": [
-    "Untitled.canvas",
     "projects/skyayda/_index.md",
-    "projects/skyayda/decisions/_index.md",
+    "projects/skyayda/worklog/2026-12-lampiran-preview-cache.md",
+    "technical/workflow.md",
+    "templates/adr-template.md",
+    "learning/postgres-fdw-join-pushdown.md",
+    "technical/lesson-capture.md",
     "projects/skyayda/generate-document/general-flow.md",
-    "projects/skyayda/generate-document/documents/lampiran.md",
+    "projects/skyayda/worklog",
+    "projects/skyayda/decisions/0002-cache-sidik-jari-dari-model.md",
+    "projects/skyayda/decisions/0001-generate-sebelum-transaction.md.tmp.33848.c6de047a72c7",
     "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
+    "Untitled.canvas",
+    "projects/skyayda/decisions/_index.md",
+    "projects/skyayda/generate-document/documents/lampiran.md",
     "projects/skyayda/decisions/0005-pembersihan-cache-temp.md",
     "projects/skyayda/decisions/0004-nama-file-baru-setiap-edit.md",
     "projects/skyayda/decisions/0003-tanggal-dokumen-createdate-wib.md",
-    "projects/skyayda/decisions/0002-cache-sidik-jari-dari-model.md",
     "projects/skyayda/generate-document/general-flow.md.tmp.33848.430b2c4a54f5",
     "projects/skyayda/decisions",
     "projects/skyayda/generate-document/documents",
@@ -208,16 +219,10 @@
     "claude/CLAUDE.md",
     "claude/setup.sh",
     "claude/CLAUDE.md.tmp.19484.485cc6a88605",
-    "technical/sql-standards.md.tmp.19484.a3e15217b65b",
     "claude/rules/sql-standards.md",
     "technical/path-scoped/testing.md",
-    "technical/path-scoped",
     "claude/rules/zz-import-test.md",
     "technical/sql-standards-detail.md",
-    "claude/agents/tester.md",
-    "claude/agents/reviewer.md",
-    "claude/agents/researcher.md",
-    "claude/agents/fixer.md",
-    "claude/rules/testing.md"
+    "claude/agents/tester.md"
   ]
 }

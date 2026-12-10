@@ -1,16 +1,16 @@
 ---
 date: 2026-12-10
-decision: Bersihkan cache Temp/{JenisDok} saat Preview/Simpan, maks 1x/jam/pod, file tak dipakai > 1 hari
+decision: Pembersihan Temp/{JenisDok} sebagai jaring pengaman - saat Preview/Simpan, maks 1x/jam/pod, file tak dipakai > 1 hari
 status: proposed
 tags: [skyayda, adr, generate-document]
 ---
 
 ## Context
-Cache preview (ADR-0002) yang tidak pernah disimpan akan menumpuk di `Generated/Temp/{JenisDok}`.
+Preview tidak valid sudah dihapus saat Preview (ADR-0002), tapi tetap ada sisa: preview yang tidak pernah disimpan, cache versi tersimpan (ADR-0001), file yang gagal dihapus, file sementara (`_{guid}`) dari generate yang terputus.
 
 ## Decision
 - Dijalankan di jalur Preview/Simpan, dibatasi 1x/jam via `static long` ticks + `Interlocked.CompareExchange` (cek + catat atomik; cegah race dua request bersamaan).
-- Hapus file yang tidak dipakai > 1 hari. Setiap cache dipakai → `File.SetLastWriteTimeUtc` (cegah terhapus saat Simpan sedang copy; penting untuk Edit karena tanggal = `CreateDate` sehingga cache bisa valid > 1 hari).
+- Hapus semua file di `Temp/{JenisDok}` yang tidak dipakai > 1 hari. Cache dipakai → `File.SetLastWriteTimeUtc` (terhitung muda).
 - Gagal cleanup → hanya di-log, tidak menggagalkan request.
 
 ## Consequences

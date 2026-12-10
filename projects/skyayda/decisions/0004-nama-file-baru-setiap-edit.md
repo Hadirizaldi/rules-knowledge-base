@@ -6,7 +6,7 @@ tags: [skyayda, adr, generate-document]
 ---
 
 ## Context
-`UpdateDocument` membuat nama file baru (`{Jenis}_{ApiId}_{timestamp}`) tiap Edit tapi tidak pernah menghapus PDF lama → file yatim menumpuk di `Generated/{JenisDok}`.
+`UpdateDocument` membuat nama file baru (`{Jenis}_{ApiId}_{timestamp}`; target: `+ _{guid 8 hex}`, lihat ADR-0001) tiap Edit tapi tidak pernah menghapus PDF lama → file yatim menumpuk di `Generated/{JenisDok}`.
 
 ## Decision
 1. Baca `Filename` lama dari DB sebelum TX.

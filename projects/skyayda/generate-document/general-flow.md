@@ -10,9 +10,9 @@ tags: [skyayda, generate-document, flow]
 ## Invariant (wajib dijaga untuk perubahan baru)
 
 1. Tidak ada kerja non-DB (generate file, HTTP ke converter, push notif) di antara `BeginTransaction` dan `Commit`. → ADR-0001
-2. Dokumen dibuat SEBELUM transaction; transaction hanya berisi query DB + copy file lokal; gagal = rollback (atomic). → ADR-0001
-3. Generator hanya membaca dari model; semua pengambilan data (payload + query DB read-only, connection singkat `using`) ada di builder. → ADR-0002
-4. Cache preview di `Generated/Temp/{JenisDok}/{sidikjari}.pdf`; sidik jari = SHA256(model + isi file template). → ADR-0002
+2. Dokumen dibuat DAN di-copy ke folder final SEBELUM transaction; transaction hanya berisi query DB; gagal = rollback + hapus file final (atomic). → ADR-0001
+3. Generator hanya membaca dari model (class + `init`, immutable); semua pengambilan data (payload + query DB read-only, connection singkat `using`) ada di builder. → ADR-0002
+4. Cache preview di `Generated/Temp/{JenisDok}/{ApiId}_{hash}.pdf`; hash = SHA256(model + isi file template); Preview baru menghapus preview lama ApiId yang sama; tulis ke nama sementara lalu rename (atomic write). → ADR-0002
 5. Tanggal dokumen = `CreateDate` dikonversi ke WIB (disimpan UTC di DB). → ADR-0003
 6. Edit = nama file baru; PDF lama dihapus setelah commit. → ADR-0004
 7. Dokumen final tidak pernah berada di `Temp/`.
@@ -50,7 +50,7 @@ Dampak: durasi soffice = durasi connection "idle in transaction" bila generate d
 |---|---|---|
 | `{JenisDok}` (Lampiran, InternalMemo, MRPK, ORS42, OTPPelunasan, MemoPenjualan, AydaMaintenance, GEFU) | Final, nama file di DB | Permanen |
 | `Temp` | Preview sekali pakai | Dihapus setelah dikirim |
-| `Temp/{JenisDok}` | Cache preview reusable (target, ADR-0002) | Dihapus bila tak dipakai > 1 hari (ADR-0005) |
+| `Temp/{JenisDok}` | Cache preview `{ApiId}_{hash}.pdf`, maks 1 per dokumen (target, ADR-0002) | Dihapus oleh Preview baru ApiId sama, atau bila tak dipakai > 1 hari (ADR-0005) |
 
 ## Status per dokumen (audit Dapper 2026-12-09)
 
@@ -80,17 +80,18 @@ sequenceDiagram
     UI->>API: Preview / Simpan (payload sama)
     API->>DB: query read-only (connection singkat)
     API->>API: builder -> model -> sidik jari
-    API->>Cache: {hash}.pdf ada?
+    API->>Cache: {ApiId}_{hash}.pdf ada?
     alt belum
-        API->>Conv: generate + convert
-        Conv-->>Cache: {hash}.pdf
+        API->>Conv: generate + convert (nama sementara _{guid})
+        Conv-->>Cache: {ApiId}_{hash}_{guid}.pdf
+        API->>Cache: rename -> {ApiId}_{hash}.pdf, hapus {ApiId}_* lain
     end
     alt Preview
         API-->>UI: PDF
     else Simpan
-        API->>DB: BEGIN TX, INSERT/UPDATE
-        API->>Final: COPY {hash}.pdf -> nama final
-        API->>DB: COMMIT (gagal -> ROLLBACK + hapus copy)
+        API->>Final: COPY {ApiId}_{hash}.pdf -> nama final (di luar TX)
+        API->>DB: BEGIN TX, INSERT/UPDATE, COMMIT
+        Note over API,DB: gagal -> ROLLBACK + hapus file final
         API-->>UI: sukses
     end
 ```
