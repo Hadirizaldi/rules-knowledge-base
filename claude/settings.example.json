@@ -20,7 +20,8 @@
     "API_TIMEOUT_MS": "300000",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
-    "ANTHROPIC_REASONING_CAPABILITIES": "effort,xhigh_effort,max_effort,thinking,adaptive_thinking,interleaved_thinking"
+    "ANTHROPIC_REASONING_CAPABILITIES": "effort,xhigh_effort,max_effort,thinking,adaptive_thinking,interleaved_thinking",
+    "CONTEXT7_API_KEY": "<FILL_IN_CONTEXT7_KEY>"
   },
   "model": "opus",
   "enabledPlugins": {
