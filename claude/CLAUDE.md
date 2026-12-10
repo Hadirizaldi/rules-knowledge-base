@@ -29,6 +29,7 @@ Loaded on demand (not imported here, to save context):
 - `technical/path-scoped/*` (SQL detail, testing detail) — `~/.claude/rules/` is a junction to this folder; files carry `paths:` frontmatter and load only when matching files are touched. Write content inline there: `@import` inside a path-scoped rule loads eagerly and defeats `paths`.
 - `patterns/clean-architecture.md`, `patterns/event-driven.md`, `templates/adr-template.md` — read by `@architect`; read them yourself when doing architecture/design work
 - `patterns/agent-flow.md` — read when you need the full pipeline detail (summary below)
+- `projects/{project}/_index.md` — project flow docs + ADRs (second brain). Never `@import`; read the index, then only the relevant file, when changing a documented flow. Conventions in `technical/lesson-capture.md`.
 
 Personal / behavioral:
 - @~/rules-knowledge-base/personal/communication.md

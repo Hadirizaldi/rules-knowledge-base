@@ -19,8 +19,16 @@ Then: **STOP. Wait for user ACC before any vault write.**
 
 ## User Decision
 - `SCOPE=universal` + ACC → goes through Knowledge Contribution Gate (research if needed) → write/merge to vault → commit.
-- `SCOPE=project-specific` → do NOT enter vault. Keep in project's own CLAUDE.md / .claude/rules if worth keeping.
+- `SCOPE=project-specific` → do NOT enter the rules/standards folders (`technical/`, `patterns/`, `personal/`, `languages/`). If it documents a project flow or decision, it may go to `projects/{project}/` (flow docs + ADRs, see below) after ACC.
 - Rejected → discard.
+
+## `projects/` (project documentation — second brain)
+- Purpose: flow docs + decisions per project, so the user and agents can refresh context and safely change a flow later.
+- Never `@import`ed — read on demand via `projects/{project}/_index.md` (routing table). No fixed token cost.
+- Structure: `_index.md` (routing) · `{feature}/general-flow.md` (current state, Invariants at top, `last_verified` = date + commit) · `{feature}/documents/*.md` (specifics) · `decisions/` (ADRs from `templates/adr-template.md`, 1-line index in `decisions/_index.md`).
+- Flow docs describe CURRENT code only; unimplemented design lives in ADRs with `status: proposed`. Changed decision → new ADR that supersedes; never delete old ADRs.
+- Write only what code cannot tell (why, invariants, business rules, cross-service behavior, rejected alternatives). No line numbers.
+- After implementing a change: update flow doc + ADR status in the same session.
 
 ## Why a flag (not auto-capture)
 - Prevents vault bloat → keeps @import in CLAUDE.md light → stable fixed token cost.
@@ -28,7 +36,7 @@ Then: **STOP. Wait for user ACC before any vault write.**
 - Reinforces the user's own learning: explicit ACC = "I understand & want to keep this".
 
 ## Anti-bloat guards
-- Only universal lessons enter vault.
+- Only universal lessons enter the rules/standards folders; project knowledge goes to `projects/` only.
 - Before writing, check for duplication — merge into existing file (DRY), don't create new.
 - Curate periodically: merge/remove redundant entries.
 
