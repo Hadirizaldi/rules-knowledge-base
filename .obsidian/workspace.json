@@ -1,0 +1,223 @@
+{
+  "main": {
+    "id": "7fdc432905081f3f",
+    "type": "split",
+    "children": [
+      {
+        "id": "ea24fae545d3e042",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "49b30847a169dc80",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d01ea0530fbea3e0",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d7339ffb3202c0b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6acbc38af442443d",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "db5a3b36e075229b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "85a01d3698d9743b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "7b68200cc1c9d54f",
+    "type": "split",
+    "children": [
+      {
+        "id": "8abdacb399596e2a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0b9d59f01d7d7d72",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "c5f7f757d2189bbd",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "33334cca5bcfc338",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d02effd3e558b75b",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "d7746f996981fcfa",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "6acbc38af442443d",
+  "lastOpenFiles": [
+    "Untitled.canvas",
+    "projects/skyayda/_index.md",
+    "projects/skyayda/decisions/_index.md",
+    "projects/skyayda/generate-document/general-flow.md",
+    "projects/skyayda/generate-document/documents/lampiran.md",
+    "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
+    "projects/skyayda/decisions/0005-pembersihan-cache-temp.md",
+    "projects/skyayda/decisions/0004-nama-file-baru-setiap-edit.md",
+    "projects/skyayda/decisions/0003-tanggal-dokumen-createdate-wib.md",
+    "projects/skyayda/decisions/0002-cache-sidik-jari-dari-model.md",
+    "projects/skyayda/generate-document/general-flow.md.tmp.33848.430b2c4a54f5",
+    "projects/skyayda/decisions",
+    "projects/skyayda/generate-document/documents",
+    "projects/skyayda/generate-document/_index.md",
+    "lampiran.md",
+    "projects/skyayda/generate-document/lampiran.md",
+    "projects/skyayda/generate-document/sede75H85",
+    "projects/skyayda/generate-document/sedMPI9YK",
+    "projects/skyayda/generate-document/sed7Io0Ap",
+    "SETUP-NEW-MACHINE.md",
+    "technical/path-scoped/testing-detail.md",
+    "technical/path-scoped/sql-standards-detail.md",
+    "claude/CLAUDE.md",
+    "claude/setup.sh",
+    "claude/CLAUDE.md.tmp.19484.485cc6a88605",
+    "technical/sql-standards.md.tmp.19484.a3e15217b65b",
+    "claude/rules/sql-standards.md",
+    "technical/path-scoped/testing.md",
+    "technical/path-scoped",
+    "claude/rules/zz-import-test.md",
+    "technical/sql-standards-detail.md",
+    "claude/agents/tester.md",
+    "claude/agents/reviewer.md",
+    "claude/agents/researcher.md",
+    "claude/agents/fixer.md",
+    "claude/rules/testing.md"
+  ]
+}
