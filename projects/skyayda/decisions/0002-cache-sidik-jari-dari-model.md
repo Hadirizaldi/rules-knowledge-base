@@ -1,7 +1,7 @@
 ---
 date: 2026-12-10
 decision: 1x generate dipakai Preview & Simpan via cache {ApiId}_{hash}; hanya preview terakhir per dokumen yang disimpan
-status: proposed
+status: accepted
 tags: [skyayda, adr, generate-document]
 ---
 
@@ -9,10 +9,11 @@ tags: [skyayda, adr, generate-document]
 Preview dan Simpan masing-masing generate + convert untuk payload yang sama (2x soffice). Preview & Simpan sejajar (user bisa Simpan tanpa Preview). Isi PDF hanya ditentukan oleh data yang dicetak + template + tanggal. Dalam satu sesi pengisian form, hanya preview TERAKHIR yang valid; preview sebelumnya tidak boleh menumpuk.
 
 ## Decision
-- Builder (payload + query DB read-only) → `{JenisDok}DocModel` (class + `{ get; init; }`, immutable) berisi persis data yang dicetak. Generator HANYA membaca model; Preview & Simpan memakai builder + generator yang sama.
+- Builder (payload + query DB read-only) → `{JenisDok}DocumentDTO` di `DTOs/GenerateDocumentDTO/` (sealed class + `{ get; init; }`, immutable, bentuk ikut payload) berisi persis data yang dicetak. Generator HANYA membaca model; Preview & Simpan memakai builder + generator yang sama.
 - Sidik jari = SHA256(JSON model + isi file template).
 - Cache: `Generated/Temp/{JenisDok}/{ApiId}_{hash}.pdf`. ApiId = kunci sesi (asumsi: 1 ApiId = 1 dokumen jenis ini). Pemisah `_` wajib (hapus `12_*` tidak kena `123_*`).
-- Preview: cache ada → perbarui LastWriteTime → kirim. Belum ada → generate → hapus `{ApiId}_*` LAIN → kirim.
+- Preview: cache ada → perbarui LastWriteTime → baca isi → kirim. Belum ada → generate ke nama sementara → baca isi → pindah ke nama cache → hapus file cache `{ApiId}_{64 hex}.pdf` LAIN → kirim. Cache mengembalikan ISI PDF (byte), bukan path: file yang dihapus request lain setelah dibaca tidak berpengaruh.
+- Hapus "lain" hanya file cache jadi; file sementara `_{guid}` milik request lain yang sedang berjalan tidak disentuh (dibersihkan ADR-0005).
 - Atomic write: generate ke nama sementara unik (`{ApiId}_{hash}_{guid}.xlsx` → `.pdf`), lalu `File.Move(..., overwrite: true)` ke `{ApiId}_{hash}.pdf`. Mencegah file rusak saat dua generate data sama berjalan bersamaan (double click, dua tab, dua user). Tidak perlu perubahan di repo converter (converter menamai PDF = nama input).
 - `ConvertToPDF(..., "Temp/{JenisDok}")` tidak kena aturan hapus `pdfPath == "Temp"` → beri komentar (perilaku tersirat).
 

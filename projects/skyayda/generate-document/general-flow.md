@@ -1,7 +1,7 @@
 ---
 project: SKYAYDA
 topic: generate-document
-last_verified: 2026-12-10 (api 37ec86cc, branch converter-pdf e878de09)
+last_verified: 2026-12-10 (api b82bce58 feature/lampiran-preview-cache, branch converter-pdf e878de09)
 tags: [skyayda, generate-document, flow]
 ---
 
@@ -10,16 +10,16 @@ tags: [skyayda, generate-document, flow]
 ## Invariant (wajib dijaga untuk perubahan baru)
 
 1. Tidak ada kerja non-DB (generate file, HTTP ke converter, push notif) di antara `BeginTransaction` dan `Commit`. → ADR-0001
-2. Dokumen dibuat DAN di-copy ke folder final SEBELUM transaction; transaction hanya berisi query DB; gagal = rollback + hapus file final (atomic). → ADR-0001
-3. Generator hanya membaca dari model (class + `init`, immutable); semua pengambilan data (payload + query DB read-only, connection singkat `using`) ada di builder. → ADR-0002
-4. Cache preview di `Generated/Temp/{JenisDok}/{ApiId}_{hash}.pdf`; hash = SHA256(model + isi file template); Preview baru menghapus preview lama ApiId yang sama; tulis ke nama sementara lalu rename (atomic write). → ADR-0002
-5. Tanggal dokumen = `CreateDate` dikonversi ke WIB (disimpan UTC di DB). → ADR-0003
-6. Edit = nama file baru; PDF lama dihapus setelah commit. → ADR-0004
+2. Dokumen dibuat DAN ditulis (byte PDF) ke folder final SEBELUM transaction; transaction hanya berisi query DB; gagal = rollback + hapus file final (atomic). → ADR-0001
+3. Generator hanya membaca dari DTO (`DTOs/GenerateDocumentDTO/{JenisDok}DocumentDTO`, sealed class + `init`, hanya field yang dicetak); semua pengambilan data (payload + query DB read-only, connection singkat `using`) ada di builder. → ADR-0002
+4. Cache preview di `Generated/Temp/{JenisDok}/{ApiId}_{hash}.pdf` via `IDocumentPreviewCache` (singleton); hash = SHA256(DTO + isi file template) via `DocumentFingerprint`; cache mengembalikan BYTE PDF (bukan path); Preview baru menghapus file cache lain ApiId yang sama (bukan file sementara); tulis ke nama sementara lalu rename (atomic write). → ADR-0002
+5. Tanggal dokumen = `CreateDate` (UTC di DB) + 7 jam (WIB, konstanta — tanpa tzdata). → ADR-0003
+6. Edit = nama file baru (disimpan ke kolom `filename`); PDF lama dihapus setelah commit. → ADR-0004
 7. Dokumen final tidak pernah berada di `Temp/`.
 
-> Kode saat ini BELUM sepenuhnya memenuhi invariant 1–6 (lihat Status). Invariant berlaku untuk perubahan baru; ADR terkait masih `proposed`.
+> Sudah dipenuhi: **Lampiran**. Dokumen lain BELUM (lihat Status) — invariant berlaku untuk perubahan baru.
 
-## Alur saat ini
+## Alur dasar
 
 ```mermaid
 flowchart LR
@@ -31,15 +31,15 @@ flowchart LR
 ```
 
 - Path: `ITemplatePathResolver` / `IGeneratedPathResolver` (config `DocumentStorage:TemplateRoot` / `GeneratedRoot`).
-- API kirim nama file saja ke converter → API & converter wajib share volume `Generated/`.
-- Preview: `Generated/Temp`; `ConverterPDFAPI` menghapus PDF bila `pdfPath == "Temp"` (nilai `"Temp/{JenisDok}"` tidak kena).
-- Download hanya membaca file; tidak generate.
+- API kirim nama file saja ke converter → API & converter wajib share volume `Generated/`. Folder (`PdfPath`) dikirim dengan pemisah `/` (valid di Windows & Linux).
+- Preview dokumen lama: `Generated/Temp`; `ConverterPDFAPI` menghapus PDF bila `pdfPath == "Temp"` (nilai `"Temp/{JenisDok}"` tidak kena → dipakai cache).
+- Download/View hanya membaca file dari kolom `filename`; tidak generate.
 
 ## Perilaku lintas service (tidak terlihat dari kode API)
 
 | Komponen | Perilaku |
 |---|---|
-| ConverterPDF (branch `origin/converter-pdf`, `Services/ConverterPDFService.cs`) | Spawn `soffice` baru per request; `WaitForExitAsync` tanpa timeout/kill; ExitCode tidak dicek; selalu return `true`; controller selalu 200 |
+| ConverterPDF (branch `origin/converter-pdf`, `Services/ConverterPDFService.cs`) | Spawn `soffice` baru per request; `WaitForExitAsync` tanpa timeout/kill; ExitCode tidak dicek; selalu return `true`; controller selalu 200; nama PDF = nama input; path = `Generated/{fileType}/{file}` |
 | `ConverterPDFAPI` (sisi API) | `new HttpClient()` per call, tanpa timeout (default .NET 100 dtk); gagal hanya terdeteksi via `File.Exists` PDF; detail exception hilang |
 
 Dampak: durasi soffice = durasi connection "idle in transaction" bila generate di dalam TX.
@@ -49,14 +49,14 @@ Dampak: durasi soffice = durasi connection "idle in transaction" bila generate d
 | Folder | Isi | Sifat |
 |---|---|---|
 | `{JenisDok}` (Lampiran, InternalMemo, MRPK, ORS42, OTPPelunasan, MemoPenjualan, AydaMaintenance, GEFU) | Final, nama file di DB | Permanen |
-| `Temp` | Preview sekali pakai | Dihapus setelah dikirim |
-| `Temp/{JenisDok}` | Cache preview `{ApiId}_{hash}.pdf`, maks 1 per dokumen (target, ADR-0002) | Dihapus oleh Preview baru ApiId sama, atau bila tak dipakai > 1 hari (ADR-0005) |
+| `Temp` | Preview sekali pakai (dokumen yang belum dimigrasi) | Dihapus setelah dikirim |
+| `Temp/{JenisDok}` | Cache `{ApiId}_{hash}.pdf` (maks 1 per ApiId) + file sementara `_{guid}` saat generate | Dihapus oleh Preview baru ApiId sama, atau bila tak dipakai > 1 hari (ADR-0005) |
 
 ## Status per dokumen (audit Dapper 2026-12-09)
 
 | Dokumen | Generate terjadi di | Kategori | Detail |
 |---|---|---|---|
-| Lampiran | Service, di dalam TX (+ HTTP converter) | TX-HOLD | [[projects/skyayda/generate-document/documents/lampiran\|lampiran]] |
+| Lampiran | Service, SEBELUM TX, via cache | OK (pola target) | [[projects/skyayda/generate-document/documents/lampiran\|lampiran]] |
 | AydaMaintenance create | Service, di dalam TX (+ HTTP converter) | TX-HOLD | — |
 | ProposeAyda approval final (GEFU) | Service, di dalam TX (+ HTTP converter) | TX-HOLD | — |
 | ProposeAyda ZipAllFile | Service, di dalam TX (tx tanpa `using`) | TX-HOLD | — |
@@ -64,9 +64,9 @@ Dampak: durasi soffice = durasi connection "idle in transaction" bila generate d
 | AydaMaintenance Approval / MRPK Create / AydaLunas DecideApproval | File IO ringan di dalam TX | TX-HOLD ringan | — |
 | InternalMemo, MRPK, ORS42, RepaymentOTP, SalesMemo | Controller, setelah commit | OK (hanya MRPK punya kompensasi) | — |
 
-Penerapan pola target ke dokumen selain Lampiran BELUM diverifikasi (mis. apakah semua tag bisa dibangun sebelum TX).
+Penerapan pola ke dokumen selain Lampiran BELUM diverifikasi (mis. apakah semua tag bisa dibangun sebelum TX).
 
-## Pola target (ringkas)
+## Pola (diterapkan: Lampiran)
 
 ```mermaid
 sequenceDiagram
@@ -79,19 +79,20 @@ sequenceDiagram
 
     UI->>API: Preview / Simpan (payload sama)
     API->>DB: query read-only (connection singkat)
-    API->>API: builder -> model -> sidik jari
-    API->>Cache: {ApiId}_{hash}.pdf ada?
+    API->>API: builder -> DTO -> sidik jari
+    API->>Cache: {ApiId}_{hash}.pdf ada? (ada -> touch + baca byte)
     alt belum
         API->>Conv: generate + convert (nama sementara _{guid})
         Conv-->>Cache: {ApiId}_{hash}_{guid}.pdf
-        API->>Cache: rename -> {ApiId}_{hash}.pdf, hapus {ApiId}_* lain
+        API->>Cache: baca byte -> rename ke {ApiId}_{hash}.pdf -> hapus file cache ApiId lain
     end
     alt Preview
-        API-->>UI: PDF
-    else Simpan
-        API->>Final: COPY {ApiId}_{hash}.pdf -> nama final (di luar TX)
-        API->>DB: BEGIN TX, INSERT/UPDATE, COMMIT
+        API-->>UI: PDF (byte)
+    else Simpan / Edit
+        API->>Final: tulis byte -> {Jenis}_{ApiId}_{ts}_{guid8}.pdf (di luar TX)
+        API->>DB: BEGIN TX, INSERT/UPDATE (+filename), COMMIT
         Note over API,DB: gagal -> ROLLBACK + hapus file final
+        API->>Final: Edit: hapus PDF lama setelah COMMIT
         API-->>UI: sukses
     end
 ```
@@ -99,7 +100,8 @@ sequenceDiagram
 ## Checklist migrasi satu jenis dokumen
 
 1. Petakan semua tag template → sumber data (payload / DB). Ada data yang lahir di dalam TX (ID, nomor dokumen)? → ambil lebih dulu (sequence) atau tinjau ulang.
-2. Satukan fungsi preview & simpan menjadi satu generator berbasis model.
+2. Buat `{JenisDok}DocumentDTO` (hanya field yang dicetak) + builder; satukan fungsi preview & simpan menjadi satu generator berbasis DTO.
 3. Bandingkan output preview vs simpan saat ini; tentukan versi acuan.
-4. Terapkan alur target + cache `Temp/{JenisDok}` + pembersihan.
-5. Buat `documents/{jenis}.md`, update tabel Status & ADR.
+4. Pakai `DocumentFingerprint` + `IDocumentPreviewCache.GetOrCreateAsync("{JenisDok}", ...)`; tulis byte ke final sebelum TX.
+5. Pastikan UPDATE menyimpan `filename` baru (bug Lampiran: dulu tidak).
+6. Buat `documents/{jenis}.md`, update tabel Status & ADR.

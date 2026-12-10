@@ -1,7 +1,7 @@
 ---
 date: 2026-12-10
 decision: Tanggal dokumen = CreateDate (tanggal dibuat) dalam WIB
-status: proposed
+status: accepted
 tags: [skyayda, adr, generate-document]
 ---
 
@@ -10,7 +10,8 @@ Generator memakai `DateTime.Now` saat generate → PDF yang sama bisa bertanggal
 
 ## Decision
 - Dokumen baru (`Header.DaId = 0`): tanggal hari ini WIB.
-- Edit (`Header.DaId > 0`), termasuk Preview mode Edit: `CreateDate` dari DB, dikonversi ke `Asia/Jakarta`.
+- Edit (`Header.DaId > 0`), termasuk Preview mode Edit: `CreateDate` dari DB, dikonversi ke WIB.
+- WIB dihitung `UTC + 7 jam` (konstanta), BUKAN `TimeZoneInfo("Asia/Jakarta")`: instalasi `tzdata` di semua Dockerfile di-comment → lookup zona bisa gagal di container; Indonesia tanpa DST sehingga +7 selalu benar dan tidak bergantung OS.
 - Tanggal dihitung di builder, masuk model.
 
 ## Consequences

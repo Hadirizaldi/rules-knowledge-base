@@ -1,7 +1,7 @@
 ---
 date: 2026-12-10
 decision: Edit menghasilkan nama file baru; PDF lama dihapus setelah commit
-status: proposed
+status: accepted
 tags: [skyayda, adr, generate-document]
 ---
 

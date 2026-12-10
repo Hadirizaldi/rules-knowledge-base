@@ -1,8 +1,8 @@
 ---
 project: SKYAYDA
 topic: generate-document/lampiran
-last_verified: 2026-12-10 (api 37ec86cc)
-migration: belum (target: ADR-0001..0005)
+last_verified: 2026-12-10 (api b82bce58 feature/lampiran-preview-cache)
+migration: selesai (ADR-0001..0005)
 tags: [skyayda, generate-document, lampiran]
 ---
 
@@ -17,43 +17,46 @@ Pola umum & invariant: [[projects/skyayda/generate-document/general-flow|general
 - Preview & Simpan sejajar: user bisa Simpan tanpa Preview. Payload keduanya sama.
 - `Header.DaId = 0` → dokumen baru; `> 0` → Edit (dikirim juga ke Preview).
 - Dokumen hampir pasti dibuka setelah disimpan.
+- 1 ApiId = 1 Lampiran (kunci cache = ApiId).
 
 ## Endpoint & kode
 
 | Aksi | Endpoint | Kode |
 |---|---|---|
-| Preview | `POST /Attachment/Preview` | `AttachmentController.Preview` → `AttachmentFileServices.PreviewExcelAsync` |
-| Simpan | `POST /Attachment` | `AttachmentController.Post` → `CreateDocument` → `GenerateExcelFromTemplate` |
+| Preview | `POST /Attachment/Preview` | `AttachmentController.Preview` → `AttachmentFileServices.PreviewDocument` |
+| Simpan | `POST /Attachment` | `AttachmentController.Post` → `CreateDocument` |
 | Edit | `PATCH /Attachment` | `AttachmentController.Patch` → `UpdateDocument` |
-| View | `POST /ProposeAyda/Download` | `ProposeAydaController.Download` (baca file) |
+| View | `POST /ProposeAyda/Download` | `ProposeAydaController.Download` (baca file dari kolom `filename`) |
 
-Template: `Templates/Lampiran/Attachment_{Lelang|Sukarela}.xlsx`; `templateName` dari DB (`GetAydaProposeInfo(ApiId).aydatypedesc`). Output: `Generated/Lampiran/Lampiran_{ApiId}_{yyyyMMddHHmmss}.pdf`.
+- Template: `Templates/Lampiran/Attachment_{Lelang|Sukarela}.xlsx`; `templateName` dari DB (`GetAydaProposeInfo(ApiId).aydatypedesc`, diambil di controller).
+- DTO: `DTOs/GenerateDocumentDTO/LampiranDocumentDTO.cs`. Generator: `GenerateLampiranExcelAsync` (satu-satunya; versi Simpan).
+- Cache: `Generated/Temp/Lampiran/{ApiId}_{hash}.pdf`. Final: `Generated/Lampiran/Lampiran_{ApiId}_{yyyyMMddHHmmss}_{guid8}.pdf`.
 
-## Isi model (data yang dicetak)
+## Isi DTO (data yang dicetak)
 
 | Kelompok | Field | Sumber |
 |---|---|---|
 | Header | Cif, CcCr, CustomerName, BranchCode, CcDb | payload |
-| Template | templateName | DB |
-| Aset (blok 5 baris) | Certificate, Address, Ward, Subdistrict, City, Province | payload |
-| Expense Lelang | UmAuction, UmPaymentAuction, UmBphtb, UmBeaBuyer, UmNotarisFee (Amount+Sn), AydaBookValue | payload |
-| Expense Sukarela | UmAuction, UmPph, UmBphtb, UmNotarisFee, UmAdsFee (Amount+Sn), AydaBookValue | payload |
-| Tanggal | create_day, create_date | saat ini `DateTime.Now`; target `CreateDate` WIB |
+| Template | TemplateName | DB |
+| Voluntaries (blok 5 baris) | Certificate, Address, Ward, Subdistrict, City, Province | payload |
+| Expenses Lelang | UmAuction, UmPaymentAuction, UmBphtb, UmBeaBuyer, UmNotarisFee (Amount+Sn), AydaBookValue | payload |
+| Expenses Sukarela | UmAuction, UmPph, UmBphtb, UmNotarisFee, UmAdsFee (Amount+Sn), AydaBookValue | payload |
+| Tanggal | DocumentDay, DocumentDate | baru: hari ini WIB; Edit: `CreateDate` DB + 7 jam |
 
-## Masalah saat ini
-
-1. Generate 2x (Preview lalu Simpan) untuk data sama.
-2. TX-HOLD: generate Excel + HTTP converter di dalam TX (`CreateDocument`, `UpdateDocument`).
-3. Edit meninggalkan PDF lama (yatim).
-4. Preview ≠ Simpan (dua fungsi Excel duplikat):
-
-| Beda | Preview | Simpan (= acuan) |
-|---|---|---|
-| Format angka baris total | `#,##0.00` | tidak ada |
-| Border blok aset | sampai baris Province | melebar 1 baris ke baris total (`rowCurr++` di Province) |
+Bentuk DTO mengikuti payload (Voluntaries & Expenses list terpisah, dipasangkan per index seperti kode lama). Field payload yang tidak dicetak (`DaId`, `OrderNo`, `CkpnValue`, `UmOthersFee*`, dll.) sengaja tidak masuk → hash tidak berubah bila isi PDF sama.
 
 ## Keputusan khusus Lampiran
 
-- Versi acuan = **Simpan** sepenuhnya (format angka preview dihapus, border ikut Simpan) — PDF Simpan adalah dokumen resmi yang sudah diterima user.
+- Versi acuan = **Simpan** (format angka preview `#,##0.00` dihapus; border blok aset melebar 1 baris setelah Province).
 - Layout expense di baris pertama blok aset ke-i benar karena 1:1.
-- Desain umum: ADR-0001 s/d 0005 di [[projects/skyayda/decisions/_index|decisions]].
+- Validasi payload di service: `Header`, `DataVoluntary`, `DataExpenses` wajib ada (dulu NullReference → 500).
+
+## Riwayat masalah (sudah diperbaiki)
+
+- Generate 2x (Preview lalu Simpan) untuk data sama → cache (ADR-0002).
+- TX-HOLD: generate Excel + HTTP converter di dalam TX → generate & tulis sebelum TX (ADR-0001).
+- Edit tidak menyimpan `filename` → View menampilkan PDF lama (repo UPDATE tanpa `filename`). Diperbaiki PR #235; data yang ter-Edit sebelum fix dibiarkan, terkoreksi saat di-Edit lagi.
+- Edit meninggalkan PDF lama (yatim) → dihapus setelah commit (ADR-0004).
+- Preview ≠ Simpan (dua fungsi Excel duplikat) → satu generator.
+
+Desain umum: ADR-0001 s/d 0005 di [[projects/skyayda/decisions/_index|decisions]].

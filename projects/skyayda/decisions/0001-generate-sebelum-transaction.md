@@ -1,7 +1,7 @@
 ---
 date: 2026-12-10
-decision: Generate & copy dokumen sebelum transaction; transaction hanya query DB
-status: proposed
+decision: Generate & tulis dokumen final sebelum transaction; transaction hanya query DB
+status: accepted
 tags: [skyayda, adr, generate-document]
 ---
 
@@ -9,8 +9,8 @@ tags: [skyayda, adr, generate-document]
 Lampiran (dan beberapa dokumen lain) generate Excel/Word + HTTP ke ConverterPDF di antara `BeginTransaction` dan `Commit`. Converter spawn `soffice` tanpa timeout; API `HttpClient` default 100 dtk → connection "idle in transaction" + lock tertahan selama soffice → risiko pool habis saat load. Syarat user: bila dokumen gagal dibuat, data DB WAJIB rollback (atomic).
 
 ## Decision
-1. Builder → model → pastikan PDF ada di cache `Temp/{JenisDok}/{ApiId}_{hash}.pdf` (generate bila belum, ADR-0002). Gagal → error, DB tidak disentuh.
-2. COPY cache → `Generated/{JenisDok}/{nama final}` **di luar TX**. Nama final unik per request: `{Jenis}_{ApiId}_{yyyyMMddHHmmss}_{guid 8 hex}.pdf` — tanpa guid, double click di detik yang sama menghasilkan nama sama dan request yang gagal menghapus file milik request yang berhasil (PDF dokumen resmi hilang). Kolom `filename` tanpa batas panjang (dicek 2026-12-10). Cache hilang saat akan di-copy (dihapus preview lain) → generate lagi lalu copy. Gagal → error, DB tidak disentuh.
+1. Builder → model → ambil ISI PDF (byte) dari cache `Temp/{JenisDok}/{ApiId}_{hash}.pdf` (generate bila belum, ADR-0002). Cache membaca isi ke memori sebelum dikembalikan → Preview lain yang menghapus file cache tidak bisa menggagalkan Simpan. Gagal → error, DB tidak disentuh.
+2. TULIS byte → `Generated/{JenisDok}/{nama final}` **di luar TX** (bukan `File.Copy` dari file cache). Nama final unik per request: `{Jenis}_{ApiId}_{yyyyMMddHHmmss}_{guid 8 hex}.pdf` — tanpa guid, double click di detik yang sama menghasilkan nama sama dan request yang gagal menghapus file milik request yang berhasil (PDF dokumen resmi hilang). Kolom `filename` tanpa batas panjang (dicek 2026-12-10). Gagal tulis → error, DB tidak disentuh.
 3. `BEGIN TX` → INSERT/UPDATE → `COMMIT`. Gagal → ROLLBACK + hapus file final hasil copy.
 4. Cache versi yang disimpan DIBIARKAN (hilang oleh Preview berikutnya dengan data berbeda atau pembersihan ADR-0005).
 
@@ -18,7 +18,7 @@ Lampiran (dan beberapa dokumen lain) generate Excel/Word + HTTP ke ConverterPDF 
 ### Positive
 - Tetap atomic: data hanya tersimpan bila file final ada.
 - TX hanya berisi query DB (tanpa HTTP, tanpa file IO).
-- Simpan tidak bisa gagal karena Preview lain menghapus cache (copy di luar TX bisa generate ulang).
+- Simpan tidak bisa gagal karena Preview lain menghapus cache (isi PDF sudah di memori).
 - Edit → Preview tanpa ubah data dalam < 1 hari setelah Simpan → kena cache.
 ### Negative
 - Generate bisa sia-sia bila INSERT ditolak validasi DB. Opsional: pindahkan validasi sebelum generate.
