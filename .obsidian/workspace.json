@@ -187,10 +187,16 @@
   },
   "active": "4e90457b8f9dfb3c",
   "lastOpenFiles": [
+    "claude/skills/vault-doc/SKILL.md",
+    "claude/skills/harvest-lessons/SKILL.md",
+    "technical/path-scoped/sql-standards-detail.md",
+    "templates/adr-template.md",
+    "personal/mentoring.md",
+    "personal/memory.md",
+    "personal/communication.md",
+    "learning/postgres-fdw-join-pushdown.md",
     "languages/csharp/core.md",
     "claude/CLAUDE.md",
-    "claude/skills/harvest-lessons/SKILL.md",
-    "claude/skills/vault-doc/SKILL.md",
     "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
     "projects/skyayda/generate-document/general-flow.md",
     "claude/skills/harvest-lessons",
@@ -210,8 +216,6 @@
     "projects/skyayda/worklog/2026-12-lampiran-preview-cache.md",
     "projects/skyayda/_index.md",
     "technical/workflow.md",
-    "templates/adr-template.md",
-    "learning/postgres-fdw-join-pushdown.md",
     "technical/lesson-capture.md",
     "Untitled.canvas",
     "projects/skyayda/decisions/_index.md",
@@ -219,10 +223,6 @@
     "projects/skyayda/decisions/0003-tanggal-dokumen-createdate-wib.md",
     "projects/skyayda/generate-document/_index.md",
     "lampiran.md",
-    "projects/skyayda/generate-document/lampiran.md",
-    "SETUP-NEW-MACHINE.md",
-    "technical/path-scoped/testing-detail.md",
-    "technical/path-scoped/sql-standards-detail.md",
-    "claude/rules/sql-standards.md"
+    "projects/skyayda/generate-document/lampiran.md"
   ]
 }
