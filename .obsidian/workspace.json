@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "f075b8f0e6c98f3e",
+        "id": "a7c1f4a661d032ab",
         "type": "tabs",
         "children": [
           {
-            "id": "0d7cd49c02b1011b",
+            "id": "aa6a3628c28b246a",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "projects/skyayda/propose-ayda/general-flow.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "general-flow"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -185,11 +181,19 @@
       "bases:Create new base": false
     }
   },
-  "active": "0d7cd49c02b1011b",
+  "active": "aa6a3628c28b246a",
   "lastOpenFiles": [
-    "projects/skyayda/propose-ayda/status-policy.md",
-    "projects/skyayda/propose-ayda/status-policy.md.tmp.26460.2e9a078b3b21",
+    "projects/skyayda/propose-ayda/IF7yEuH6",
+    "projects/skyayda/generate-document/NA5AswWx",
+    "projects/skyayda/worklog/2026-12-gefu-generate-before-tx.md",
+    "projects/skyayda/worklog/archive/2026-12-gefu-generate-before-tx.md",
+    "projects/skyayda/worklog/IaIO5HZV",
+    "projects/skyayda/propose-ayda/general-flow.md.tmp.19712.7db0c61e6bb0",
+    "projects/skyayda/generate-document/documents/gefu.md",
     "projects/skyayda/propose-ayda/general-flow.md",
+    "projects/skyayda/propose-ayda/status-policy.md",
+    "projects/skyayda/decisions/_index.md",
+    "projects/skyayda/propose-ayda/status-policy.md.tmp.26460.2e9a078b3b21",
     "projects/skyayda/_index.md",
     "technical/path-scoped/state-rules.md",
     "technical/coding-standards.md",
@@ -213,16 +217,8 @@
     "projects/skyayda/generate-document/general-flow.md",
     "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
     "projects/skyayda/worklog/archive/2026-12-mrpk-preview-cache.md",
-    "projects/skyayda/decisions/_index.md",
-    "projects/skyayda/decisions/0006-nomor-surat-mrpk-reservasi.md.tmp.7312.620d4bafd502",
     "projects/skyayda/worklog/archive/2026-12-mrpk-open-items.md",
-    "projects/skyayda/worklog/sedzDNKQL",
-    "projects/skyayda/decisions/0007-lock-create-per-apiid.md.tmp.7312.3d06588c955d",
     "projects/skyayda/worklog/2026-12-mrpk-open-items.md",
-    "projects/skyayda/worklog/2026-12-mrpk-preview-cache.md",
-    "projects/skyayda/generate-document/documents/mrpk.md",
-    "projects/skyayda/generate-document/documents/lampiran.md",
-    "projects/skyayda/decisions/0006-nomor-surat-mrpk-reservasi.md",
     "Untitled.canvas"
   ]
 }

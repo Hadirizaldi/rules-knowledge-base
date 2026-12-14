@@ -1,7 +1,7 @@
 ---
 project: SKYAYDA
 topic: propose-ayda
-last_verified: 2026-12-14 (api 6a0a0203 ProposeStatusPolicy; f44006d2 fix Submit; 4ee6cbca; 7a132e97 cci lookup)
+last_verified: 2026-12-14 (api 4de5c6da PR #244 Approval/GEFU; 6a0a0203 ProposeStatusPolicy; f44006d2 fix Submit; 4ee6cbca; 7a132e97 cci lookup)
 tags: [skyayda, propose-ayda, flow]
 ---
 
@@ -49,7 +49,7 @@ Controller hanya meneruskan hasil service (400 bila gagal). Service, 1 koneksi:
 3. TX: UPDATE bersyarat ke SUBMIT (`ANY(SubmittableStatuses)`; 0 baris → rollback, "Data has been submitted") → soft-delete approval aktif lama → insert approval baru → commit.
 4. Response sukses: "created successfully" (teks lama dipertahankan).
 
-- Tidak ada notifikasi, GEFU, atau generate dokumen saat Submit. GEFU dibuat di tahap Approval.
+- Tidak ada notifikasi, GEFU, atau generate dokumen saat Submit. GEFU dibuat di tahap Approval (approver terakhir, sebelum TX): [[projects/skyayda/generate-document/documents/gefu|gefu]].
 - User = header `useragent` (bukan claim JWT). `change_date` = UTC.
 
 ## Send2Ayda
@@ -68,7 +68,7 @@ Controller hanya meneruskan hasil service (400 bila gagal). Service, 1 koneksi:
 
 ## Known issues (belum diperbaiki)
 
-- `ApprovalAydaPropose` membuat file GEFU di dalam transaction (melanggar invariant 6).
+- Approval: Reject tidak menghentikan rantai — level berikutnya masih bisa Approve → status APPROVE + GEFU untuk pengajuan yang di-reject; Approval tidak cek status propose (belum `ProposeStatusPolicy`). Ditunda ke perombakan approval chain.
 - `GetDataUser` (SkyCore) sinkron `.ToList()`, dipanggil per level approval.
 - `GetList_AydaPropose_Lelang`/`_Sukarela`: join `api.api_id = apd.apd_id` (seharusnya `apd.api_id`); controller pemanggil di-comment.
 - cci juga di-JOIN langsung di repository Attachment, Ayda, MRPK — belum lewat `CaseInfoRepository`.

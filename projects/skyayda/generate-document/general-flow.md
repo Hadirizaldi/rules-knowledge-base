@@ -1,7 +1,7 @@
 ---
 project: SKYAYDA
 topic: generate-document
-last_verified: 2026-12-14 (api 777b273a PR #241 Internal Memo; 18d3af01 lock Create; 36f7a65d PR #238 MRPK; Lampiran b82bce58; branch converter-pdf e878de09)
+last_verified: 2026-12-14 (api 4de5c6da PR #244 GEFU; 777b273a PR #241 Internal Memo; 18d3af01 lock Create; 36f7a65d PR #238 MRPK; Lampiran b82bce58; branch converter-pdf e878de09)
 tags: [skyayda, generate-document, flow]
 ---
 
@@ -17,7 +17,7 @@ tags: [skyayda, generate-document, flow]
 6. Edit = nama file baru (disimpan ke kolom `filename`); PDF lama dihapus setelah commit. → ADR-0004
 7. Dokumen final tidak pernah berada di `Temp/`.
 
-> Sudah dipenuhi: **Lampiran**, **MRPK**, **Internal Memo**. Dokumen lain BELUM (lihat Status) — invariant berlaku untuk perubahan baru.
+> Sudah dipenuhi: **Lampiran**, **MRPK**, **Internal Memo**; **GEFU** invariant 1, 2, 7 (tanpa cache/Preview). Dokumen lain BELUM (lihat Status) — invariant berlaku untuk perubahan baru.
 > Nomor dokumen yang dicetak harus sudah final sebelum generate → reservasi atomic di luar TX (ADR-0006, dipakai MRPK, Internal Memo).
 > Invariant 5 hanya untuk dokumen yang mencetak tanggal sistem; Internal Memo mencetak tanggal dari form (`memo_date`).
 
@@ -64,7 +64,7 @@ Hasil audit: 9 TX-HOLD, 3 CONN-HOLD, 29 OK (fokus Dapper; EF tidak diaudit). CON
 | MRPK | Service, SEBELUM TX, via cache; nomor surat direservasi (ADR-0006) | OK (pola target) | [[projects/skyayda/generate-document/documents/mrpk\|mrpk]] |
 | Internal Memo | Service, SEBELUM TX, via cache; nomor surat direservasi (ADR-0006) | OK (pola target) | [[projects/skyayda/generate-document/documents/internal-memo\|internal-memo]] |
 | AydaMaintenance create | Service, di dalam TX (+ HTTP converter) | TX-HOLD | — |
-| ProposeAyda approval final (GEFU) | Service, di dalam TX (+ HTTP converter) | TX-HOLD | — |
+| ProposeAyda approval final (GEFU) | Service, SEBELUM TX (tanpa cache, tanpa Preview) | OK | [[projects/skyayda/generate-document/documents/gefu\|gefu]] |
 | ProposeAyda ZipAllFile | Service, di dalam TX (tx tanpa `using`) | TX-HOLD | — |
 | FirebaseNotification SendNotificationAsync(dto) | Push Firebase di dalam TX | TX-HOLD | — |
 | AydaMaintenance Approval / AydaLunas DecideApproval | File IO ringan di dalam TX | TX-HOLD ringan | — |
