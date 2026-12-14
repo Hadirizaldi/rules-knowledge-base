@@ -11,10 +11,14 @@
             "id": "aa6a3628c28b246a",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "projects/skyayda/worklog/archive/2026-12-approval-doc-type-constants.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-12-approval-doc-type-constants"
             }
           }
         ]
@@ -183,6 +187,8 @@
   },
   "active": "aa6a3628c28b246a",
   "lastOpenFiles": [
+    "projects/skyayda/worklog/archive/2026-12-approval-doc-type-constants.md",
+    "projects/skyayda/worklog/2026-12-approval-doc-type-constants.md",
     "projects/skyayda/propose-ayda/IF7yEuH6",
     "projects/skyayda/generate-document/NA5AswWx",
     "projects/skyayda/worklog/2026-12-gefu-generate-before-tx.md",
@@ -213,12 +219,10 @@
     "projects/skyayda/worklog/archive/2026-12-internal-memo-preview-cache.md",
     "projects/skyayda/worklog/wjX933Y4",
     "projects/skyayda/generate-document/documents/internal-memo.md",
-    "projects/skyayda/worklog/7F9dXXRX",
     "projects/skyayda/generate-document/general-flow.md",
     "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
     "projects/skyayda/worklog/archive/2026-12-mrpk-preview-cache.md",
     "projects/skyayda/worklog/archive/2026-12-mrpk-open-items.md",
-    "projects/skyayda/worklog/2026-12-mrpk-open-items.md",
     "Untitled.canvas"
   ]
 }

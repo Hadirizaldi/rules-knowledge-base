@@ -47,6 +47,8 @@ Inner circle butuh panggil outer (mis. use case → presenter, use case → repo
 - Domain layer (Entity + Use Case) **tidak import framework** (Spring, Express, Django, SQLAlchemy, dll).
 - Use case return domain object / DTO, bukan row database.
 - Controller hanya terjemah input → use case, output → response. **0 logika bisnis.**
+- Nilai bisnis bernilai tetap (status, jenis dokumen, discriminator di DB) = konstanta/enum di **Domain**, dikelompokkan per konsep (bukan satu kelas `Constants` raksasa); `Helper/Utils` hanya utilitas teknis. Nilai yang ditentukan user saat runtime → tabel referensi, bukan konstanta. (Esposito, *Clean Architecture with .NET*)
+- Sebelum menaruh kode baru, cek struktur **semua project di solution** (Domain bisa project terpisah), bukan hanya project web.
 
 ## Pros
 - Testable — business logic di-test tanpa DB/HTTP

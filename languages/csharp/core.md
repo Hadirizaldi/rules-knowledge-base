@@ -65,6 +65,7 @@ paths:
 - `record struct` for lightweight value-equality types (C# 10+)
 - `sealed` on classes not designed for inheritance
 - `init` properties for immutable-after-construction semantics (C# 9+)
+- Fixed values persisted in DB: `enum` with explicit values for integer columns; `static class` + `const string` for string columns via Dapper/raw SQL (cheapest, but signature stays `string`); enumeration class / SmartEnum when values need behavior or type safety in signatures (Microsoft eShop, Ardalis SmartEnum)
 
 ## Collections
 
