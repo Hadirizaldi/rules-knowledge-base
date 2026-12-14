@@ -1,8 +1,8 @@
 ---
 project: SKYAYDA
 topic: generate-document/lampiran
-last_verified: 2026-12-10 (api b82bce58 feature/lampiran-preview-cache)
-migration: selesai (ADR-0001..0005)
+last_verified: 2026-12-11 (api 18d3af01 lock Create; b82bce58 feature/lampiran-preview-cache)
+migration: selesai (ADR-0001..0005, 0007)
 tags: [skyayda, generate-document, lampiran]
 ---
 
@@ -17,7 +17,7 @@ Pola umum & invariant: [[projects/skyayda/generate-document/general-flow|general
 - Preview & Simpan sejajar: user bisa Simpan tanpa Preview. Payload keduanya sama.
 - `Header.DaId = 0` → dokumen baru; `> 0` → Edit (dikirim juga ke Preview).
 - Dokumen hampir pasti dibuka setelah disimpan.
-- 1 ApiId = 1 Lampiran (kunci cache = ApiId).
+- 1 ApiId = 1 Lampiran (kunci cache = ApiId). Create untuk ApiId yang sudah ada ditolak ("Document already exists"); Create diantrekan per ApiId → double click: klik pertama menang (ADR-0007).
 
 ## Endpoint & kode
 
@@ -58,5 +58,6 @@ Bentuk DTO mengikuti payload (Voluntaries & Expenses list terpisah, dipasangkan 
 - Edit tidak menyimpan `filename` → View menampilkan PDF lama (repo UPDATE tanpa `filename`). Diperbaiki PR #235; data yang ter-Edit sebelum fix dibiarkan, terkoreksi saat di-Edit lagi.
 - Edit meninggalkan PDF lama (yatim) → dihapus setelah commit (ADR-0004).
 - Preview ≠ Simpan (dua fungsi Excel duplikat) → satu generator.
+- (18d3af01) Double click Simpan → 2 Lampiran untuk ApiId sama (cek lalu INSERT tanpa lock) → `DocumentCreateLock` di awal TX Insert (ADR-0007).
 
-Desain umum: ADR-0001 s/d 0005 di [[projects/skyayda/decisions/_index|decisions]].
+Desain umum: ADR-0001 s/d 0005, 0007 di [[projects/skyayda/decisions/_index|decisions]].

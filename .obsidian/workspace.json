@@ -11,14 +11,10 @@
             "id": "4e90457b8f9dfb3c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "claude/skills/harvest-lessons/SKILL.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "SKILL"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -187,8 +183,28 @@
   },
   "active": "4e90457b8f9dfb3c",
   "lastOpenFiles": [
-    "claude/skills/vault-doc/SKILL.md",
+    "projects/skyayda/worklog/2026-12-internal-memo-preview-cache.md",
+    "projects/skyayda/worklog/archive/2026-12-internal-memo-preview-cache.md",
+    "projects/skyayda/worklog/wjX933Y4",
+    "projects/skyayda/generate-document/documents/internal-memo.md",
+    "projects/skyayda/worklog/7F9dXXRX",
+    "projects/skyayda/generate-document/general-flow.md",
+    "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
+    "projects/skyayda/worklog/archive/2026-12-mrpk-preview-cache.md",
+    "projects/skyayda/decisions/_index.md",
+    "projects/skyayda/decisions/0006-nomor-surat-mrpk-reservasi.md.tmp.7312.620d4bafd502",
+    "projects/skyayda/worklog/archive/2026-12-mrpk-open-items.md",
+    "projects/skyayda/worklog/sedzDNKQL",
+    "projects/skyayda/decisions/0007-lock-create-per-apiid.md",
+    "projects/skyayda/decisions/0007-lock-create-per-apiid.md.tmp.7312.3d06588c955d",
+    "projects/skyayda/worklog/2026-12-mrpk-open-items.md",
+    "projects/skyayda/_index.md",
+    "projects/skyayda/worklog/2026-12-mrpk-preview-cache.md",
+    "projects/skyayda/generate-document/documents/mrpk.md",
+    "projects/skyayda/generate-document/documents/lampiran.md",
+    "projects/skyayda/decisions/0006-nomor-surat-mrpk-reservasi.md",
     "claude/skills/harvest-lessons/SKILL.md",
+    "claude/skills/vault-doc/SKILL.md",
     "technical/path-scoped/sql-standards-detail.md",
     "templates/adr-template.md",
     "personal/mentoring.md",
@@ -198,31 +214,11 @@
     "languages/csharp/core.md",
     "claude/CLAUDE.md",
     "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
-    "projects/skyayda/generate-document/general-flow.md",
     "claude/skills/harvest-lessons",
     "claude/skills/vault-doc",
     "claude/skills",
     "projects/skyayda/decisions/sedxrn1P2",
     "projects/skyayda/decisions/sedePi1GX",
-    "projects/skyayda/decisions/sedweFa4r",
-    "projects/skyayda/decisions/sedT869qL",
-    "projects/skyayda/decisions/sedLQHbrE",
-    "patterns/sedUEalBZ",
-    "projects/skyayda/worklog/archive/2026-12-lampiran-preview-cache.md",
-    "projects/skyayda/decisions/0004-nama-file-baru-setiap-edit.md",
-    "projects/skyayda/worklog/archive/sedVU86IM",
-    "projects/skyayda/generate-document/documents/lampiran.md",
-    "projects/skyayda/decisions/0002-cache-sidik-jari-dari-model.md",
-    "projects/skyayda/worklog/2026-12-lampiran-preview-cache.md",
-    "projects/skyayda/_index.md",
-    "technical/workflow.md",
-    "technical/lesson-capture.md",
-    "Untitled.canvas",
-    "projects/skyayda/decisions/_index.md",
-    "projects/skyayda/decisions/0005-pembersihan-cache-temp.md",
-    "projects/skyayda/decisions/0003-tanggal-dokumen-createdate-wib.md",
-    "projects/skyayda/generate-document/_index.md",
-    "lampiran.md",
-    "projects/skyayda/generate-document/lampiran.md"
+    "Untitled.canvas"
   ]
 }

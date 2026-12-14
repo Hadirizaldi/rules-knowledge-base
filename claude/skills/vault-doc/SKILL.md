@@ -17,7 +17,15 @@ Purpose: flow docs + decisions per project, so the user and agents can refresh c
 - `{feature}/documents/*.md` — specifics per item (e.g. per document type).
 - `decisions/` — ADRs from `templates/adr-template.md`; 1 line each in `decisions/_index.md`.
   - Every ADR has `area:` = feature folder name (e.g. `generate-document`); same value in the index's Area column.
-- `worklog/` — one file per in-progress work: status + checklist + open items, no design repetition. Done → status `done`, move to `worklog/archive/`.
+- `worklog/` — one file per in-progress work: status + checklist + open items, no design repetition. Done → status `done`, move to `worklog/archive/`, then grep `worklog/{name}` and fix links (ADRs, `_index.md`).
+
+## Workflow (changing a flow)
+1. Discovery — no decisions yet: read the related code (targeted ranges), map data sources, find all callers, check external inputs (e.g. FE payload); collect every open question. Broad sweep → `Explore` subagent.
+2. Decide at once — present all decision points in one list with recommendations; get ACC.
+3. Freeze plan — write ADR (`proposed`) + worklog (files, order, behavior, open items); ACC = plan locked.
+4. Implement file by file following the worklog.
+5. New finding mid-implementation → stop, update ADR/worklog, re-ACC, then continue. Never change the plan silently in code.
+6. Verify → update flow doc, ADR status, close worklog.
 
 ## Writing rules
 - Flow docs describe CURRENT code only. Unimplemented design lives in ADRs with `status: proposed`.

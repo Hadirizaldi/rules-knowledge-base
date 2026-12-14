@@ -29,7 +29,7 @@ Aturan kerja: edit 1 file dulu → review user → lanjut.
 
 ## Isu terpisah (di luar scope, sudah ada di kode sekarang)
 
-- Double click Simpan bisa membuat 2 Lampiran untuk ApiId sama: `Insert_DocumentAttachment` = cek lalu INSERT tanpa lock; DB hanya punya PK `da_id`, TIDAK ada unique di `api_id` (dicek 2026-12-10). Opsi nanti: unique index `api_id` (CONCURRENTLY, cek duplikat dulu) + tangani error 23505, atau `pg_advisory_xact_lock(api_id)`.
+- Double click Simpan bisa membuat 2 Lampiran untuk ApiId sama: `Insert_DocumentAttachment` = cek lalu INSERT tanpa lock; DB hanya punya PK `da_id`, TIDAK ada unique di `api_id` (dicek 2026-12-10). Opsi nanti: unique index `api_id` (CONCURRENTLY, cek duplikat dulu) + tangani error 23505, atau `pg_advisory_xact_lock(api_id)`. → diperbaiki 18d3af01 (`DocumentCreateLock`, ADR-0007).
 - [ ] (masih terbuka setelah selesai) Volume `Generated/` dipakai bersama antar replika API? (cek config deployment)
 - [ ] File final yatim bila aplikasi mati di antara COPY dan COMMIT — tidak ikut cleanup (hanya `Temp/`); terima atau buat pembersihan terpisah nanti
 - [ ] Temuan keamanan di luar scope: path traversal `ProposeAydaController.Download` (`request.path` digabung tanpa validasi) → buat GitHub Issue untuk tim

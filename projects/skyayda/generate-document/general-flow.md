@@ -1,7 +1,7 @@
 ---
 project: SKYAYDA
 topic: generate-document
-last_verified: 2026-12-10 (api b82bce58 feature/lampiran-preview-cache, branch converter-pdf e878de09)
+last_verified: 2026-12-14 (api 777b273a PR #241 Internal Memo; 18d3af01 lock Create; 36f7a65d PR #238 MRPK; Lampiran b82bce58; branch converter-pdf e878de09)
 tags: [skyayda, generate-document, flow]
 ---
 
@@ -17,7 +17,9 @@ tags: [skyayda, generate-document, flow]
 6. Edit = nama file baru (disimpan ke kolom `filename`); PDF lama dihapus setelah commit. → ADR-0004
 7. Dokumen final tidak pernah berada di `Temp/`.
 
-> Sudah dipenuhi: **Lampiran**. Dokumen lain BELUM (lihat Status) — invariant berlaku untuk perubahan baru.
+> Sudah dipenuhi: **Lampiran**, **MRPK**, **Internal Memo**. Dokumen lain BELUM (lihat Status) — invariant berlaku untuk perubahan baru.
+> Nomor dokumen yang dicetak harus sudah final sebelum generate → reservasi atomic di luar TX (ADR-0006, dipakai MRPK, Internal Memo).
+> Invariant 5 hanya untuk dokumen yang mencetak tanggal sistem; Internal Memo mencetak tanggal dari form (`memo_date`).
 
 ## Alur dasar
 
@@ -59,18 +61,20 @@ Hasil audit: 9 TX-HOLD, 3 CONN-HOLD, 29 OK (fokus Dapper; EF tidak diaudit). CON
 | Dokumen | Generate terjadi di | Kategori | Detail |
 |---|---|---|---|
 | Lampiran | Service, SEBELUM TX, via cache | OK (pola target) | [[projects/skyayda/generate-document/documents/lampiran\|lampiran]] |
+| MRPK | Service, SEBELUM TX, via cache; nomor surat direservasi (ADR-0006) | OK (pola target) | [[projects/skyayda/generate-document/documents/mrpk\|mrpk]] |
+| Internal Memo | Service, SEBELUM TX, via cache; nomor surat direservasi (ADR-0006) | OK (pola target) | [[projects/skyayda/generate-document/documents/internal-memo\|internal-memo]] |
 | AydaMaintenance create | Service, di dalam TX (+ HTTP converter) | TX-HOLD | — |
 | ProposeAyda approval final (GEFU) | Service, di dalam TX (+ HTTP converter) | TX-HOLD | — |
 | ProposeAyda ZipAllFile | Service, di dalam TX (tx tanpa `using`) | TX-HOLD | — |
 | FirebaseNotification SendNotificationAsync(dto) | Push Firebase di dalam TX | TX-HOLD | — |
-| AydaMaintenance Approval / MRPK Create / AydaLunas DecideApproval | File IO ringan di dalam TX | TX-HOLD ringan | — |
+| AydaMaintenance Approval / AydaLunas DecideApproval | File IO ringan di dalam TX | TX-HOLD ringan | — |
 | ORS42 writer file `.txt` (2 tempat) | Tulis file saat connection terbuka | CONN-HOLD | — |
 | Writer file GEFU (tidak dipakai / dead code) | Tulis file saat connection terbuka | CONN-HOLD | — |
-| InternalMemo, MRPK, ORS42, RepaymentOTP, SalesMemo | Controller, setelah commit | OK (hanya MRPK punya kompensasi) | — |
+| ORS42, RepaymentOTP, SalesMemo | Controller, setelah commit | OK (tanpa kompensasi) | — |
 
-Penerapan pola ke dokumen selain Lampiran BELUM diverifikasi (mis. apakah semua tag bisa dibangun sebelum TX).
+Penerapan pola ke dokumen selain Lampiran, MRPK & Internal Memo BELUM diverifikasi (mis. apakah semua tag bisa dibangun sebelum TX).
 
-## Pola (diterapkan: Lampiran)
+## Pola (diterapkan: Lampiran, MRPK, Internal Memo)
 
 ```mermaid
 sequenceDiagram
@@ -103,9 +107,10 @@ sequenceDiagram
 
 ## Checklist migrasi satu jenis dokumen
 
-1. Petakan semua tag template → sumber data (payload / DB). Ada data yang lahir di dalam TX (ID, nomor dokumen)? → ambil lebih dulu (sequence) atau tinjau ulang.
+1. Petakan semua tag template → sumber data (payload / DB). Ada data yang lahir di dalam TX (ID, nomor dokumen)? → ambil lebih dulu (nomor dokumen: `Reserve_DocNo`, contoh MRPK/ADR-0006) atau tinjau ulang.
 2. Buat `{JenisDok}DocumentDTO` (hanya field yang dicetak) + builder; satukan fungsi preview & simpan menjadi satu generator berbasis DTO.
 3. Bandingkan output preview vs simpan saat ini; tentukan versi acuan.
 4. Pakai `DocumentFingerprint` + `IDocumentPreviewCache.GetOrCreateAsync("{JenisDok}", ...)`; tulis byte ke final sebelum TX.
 5. Pastikan UPDATE menyimpan `filename` baru (bug Lampiran: dulu tidak).
-6. Buat `documents/{jenis}.md`, update tabel Status & ADR.
+6. TX Insert diawali `DocumentCreateLock.AcquireAsync(transaction, DocumentType, apiId)`; Create untuk ApiId yang sudah ada ditolak (ADR-0007).
+7. Buat `documents/{jenis}.md`, update tabel Status & ADR.
