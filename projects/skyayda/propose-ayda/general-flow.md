@@ -17,7 +17,7 @@ Cakupan: endpoint `skyayda/api/ProposeAyda` — baca (GetByID, GetDetailsByID) d
 4. Aturan status propose hanya di `ProposeStatusPolicy` — detail, tabel status, dan pemakai: [[projects/skyayda/propose-ayda/status-policy|Status Policy]]. → ADR-0010
 5. Perubahan status di jalur aksi = UPDATE bersyarat `ANY(@statuses dari policy)`; 0 baris = ditolak. → ADR-0009, ADR-0010
 6. Config comgen dibaca sebelum transaction; transaction hanya berisi query DB.
-7. `ayda_propose_approval` dipakai bersama propose (`api_id` = ApiId) dan AydaMaintenance (`api_id` = ImamId); setiap query/UPDATE WAJIB memfilter `approval_doc_type` dengan nilai dari `Domain.Enum.ApprovalDocType` (jangan string literal). Default kolom di DB = `'propose ayda'` (INSERT tanpa nilai = propose) — ikut diubah bila nilai konstanta berubah. AydaLunas tidak memakai tabel ini (status di dokumen OTP/Memo, approval 1 level SPV).
+7. `ayda_propose_approval` dipakai bersama propose (`api_id` = ApiId) dan AydaMaintenance (`api_id` = ImamId); setiap query/UPDATE WAJIB memfilter `approval_doc_type` dengan nilai dari `Domain.Enum.ApprovalDocType` (jangan string literal). Default kolom di DB = `'propose ayda'` (INSERT tanpa nilai = propose) — ikut diubah bila nilai konstanta berubah. Kolom nullable; default tidak berlaku karena INSERT aplikasi selalu menyebut kolom → `approvalDocType` lupa diisi = baris NULL, approval tidak terbaca tanpa error. Pengaman opsional: `SET NOT NULL` (data dicek bersih 2026-12-14: hanya 2 nilai, tanpa NULL, tanpa function DB yang menulis tabel ini). AydaLunas tidak memakai tabel ini (status di dokumen OTP/Memo, approval 1 level SPV).
 
 ## Data
 

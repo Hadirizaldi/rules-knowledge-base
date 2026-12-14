@@ -37,6 +37,6 @@ Tabel `ayda_propose_approval` dipakai bersama propose (`api_id` = ApiId) dan Ayd
 ## Temuan / open items
 
 - Default kolom DB `approval_doc_type` = `'propose ayda'` (terlihat dari scaffold SKYDISTRIBUTION) — nilai kedua di luar kode; ikut diubah bila konstanta berubah.
-- Belum dicek di DB: distinct `approval_doc_type` (nilai lain / NULL / beda kapital) dan function DB yang menulis tabel ini. Query ada di sesi 2026-12-14; jalankan bila ada gejala approval kosong.
+- Dicek di DB 2026-12-14: hanya `propose ayda` (19) dan `ayda maintenance` (7), tanpa NULL; tidak ada function DB yang menulis tabel ini. Kolom nullable → risiko & pengaman di invariant 7 flow propose.
 - BOM: 842/953 file `.cs` ber-BOM, tanpa `.editorconfig`. Saat sisip `using` hindari baris 1 (diff berisik). Penyeragaman encoding = pekerjaan terpisah bila diinginkan.
 - AydaLunas `GetPendingApprovalAsync`: `GetDataUser` per pembuat (cache per request) — potensi lambat bila kandidat banyak; belum diukur.
