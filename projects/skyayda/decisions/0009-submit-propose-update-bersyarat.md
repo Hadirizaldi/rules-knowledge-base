@@ -2,6 +2,7 @@
 date: 2026-12-14
 decision: Submit propose memakai UPDATE bersyarat `sts_approval < SUBMIT`; config status dibaca sebelum TX; jalur aksi memakai query status ringan; sisa GEFU di Submit dihapus
 status: accepted
+superseded-partially-by: ADR-0010 (`< SUBMIT` → `ANY(SubmittableStatuses)`; cek status pindah ke service)
 area: propose-ayda
 tags: [skyayda, adr, propose-ayda, submit, race-condition]
 ---

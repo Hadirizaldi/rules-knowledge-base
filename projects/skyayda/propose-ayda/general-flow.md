@@ -1,21 +1,22 @@
 ---
 project: SKYAYDA
 topic: propose-ayda
-last_verified: 2026-12-14 (api f44006d2 fix Submit; 4ee6cbca; 7a132e97 cci lookup)
+last_verified: 2026-12-14 (api 6a0a0203 ProposeStatusPolicy; f44006d2 fix Submit; 4ee6cbca; 7a132e97 cci lookup)
 tags: [skyayda, propose-ayda, flow]
 ---
 
 # Propose AYDA — General Flow
 
-Cakupan: endpoint `skyayda/api/ProposeAyda` — baca (GetByID, GetDetailsByID) dan aksi (Submit, Approval, Send2Ayda). Create, paging, dan isi Approval/Send2Ayda belum didokumentasikan.
+Cakupan: endpoint `skyayda/api/ProposeAyda` — baca (GetByID, GetDetailsByID) dan aksi (Submit, Approval, Send2Ayda). Create, paging, dan isi Approval belum didokumentasikan.
 
 ## Invariant (wajib dijaga untuk perubahan baru)
 
 1. Data cci (`skycoll_public.cs_case_info`, FDW ke SkyColl) hanya lewat `ICaseInfoRepository.GetByLoanKey` (`LIMIT 1`); tidak di-JOIN ke query propose. → ADR-0008
-2. Jalur aksi (Submit/Approval/Send2Ayda) tidak bergantung pada cci; cek status lewat `GetAydaProposeStatus` (1 query). → ADR-0008, ADR-0009
+2. Jalur aksi (Submit/Approval/Send2Ayda) tidak bergantung pada cci; cek status lewat `Get_AydaProposeStatus` (1 query). → ADR-0008, ADR-0009
 3. Jalur list yang butuh cci: JOIN/LATERAL di query list atau method batch — JANGAN `GetByLoanKey`/`EnrichWithCaseInfo` per baris (N+1 + round-trip FDW). → ADR-0008
-4. Submit hanya mengubah status lewat UPDATE bersyarat (`sts_approval < SUBMIT`); 0 baris = ditolak. → ADR-0009
-5. Config comgen dibaca sebelum transaction; transaction hanya berisi query DB.
+4. Aturan status propose hanya di `ProposeStatusPolicy` — detail, tabel status, dan pemakai: [[projects/skyayda/propose-ayda/status-policy|Status Policy]]. → ADR-0010
+5. Perubahan status di jalur aksi = UPDATE bersyarat `ANY(@statuses dari policy)`; 0 baris = ditolak. → ADR-0009, ADR-0010
+6. Config comgen dibaca sebelum transaction; transaction hanya berisi query DB.
 
 ## Data
 
@@ -27,17 +28,9 @@ ayda_propose_info (api_id)  1 ──── N  ayda_propose_details (apd_id, reg_
 
 - `GetByID/{apiid}` = 1 proposal; `GetDetailsByID/{apdid}` = 1 agunan dalam proposal (id BERBEDA, `22` di keduanya belum tentu proposal yang sama). Data cci sama untuk semua detail satu proposal.
 
-## Status (`var_comgen_detail`, `PROPOSED_STATUS_%`)
+## Status
 
-| Status | Nilai | Boleh Submit |
-|---|---|---|
-| REJECT | 0 | Ya (submit ulang) |
-| DRAFT | 1 | Ya |
-| SUBMIT | 2 | Tidak |
-| APPROVE | 3 | Tidak |
-| COMPLETED (Sended) | 4 | Tidak |
-
-Aturan bergantung pada urutan nilai (`< SUBMIT`) — sama dengan cek controller (`> 1` ditolak). Send2Ayda menolak `== 4` (hardcode). Rencana memusatkan aturan: `ProposeStatusPolicy` (lihat worklog arsip).
+Lihat [[projects/skyayda/propose-ayda/status-policy|Status Policy]] (nilai, boleh Submit/Kirim, provider, endpoint yang belum memakai policy).
 
 ## Jalur baca
 
@@ -50,23 +43,37 @@ Aturan bergantung pada urutan nilai (`< SUBMIT`) — sama dengan cek controller 
 
 ## Submit
 
-1. Controller: `GetAydaProposeStatus` → tidak ada = 400; `StsApproval > 1` = 400 "Data has been submitted" (fast path).
+Controller hanya meneruskan hasil service (400 bila gagal). Service, 1 koneksi:
+1. Policy + `Get_AydaProposeStatus` → tidak ada = "Data not found"; `!CanSubmit` = "Data has been submitted" (sebelum query rantai approver).
 2. `GetApprovalLevels`: `bmwk_level` dari MRPK (`document_mrpk` per `api_id`; tidak ada = gagal) → jumlah level dari `appv_hierarchy_info` → approver per level = rantai atasan (`UsrSupervisor` di SkyCore, level 1 = atasan pembuat, dst.). Kolom `approval_role` di hierarchy TIDAK dipakai — disengaja.
-3. Comgen `PROPOSED_STATUS_SUBMIT` (sebelum TX, `TryParse`; invalid = 400).
-4. TX: UPDATE bersyarat `ayda_propose_info` (0 baris → rollback, "Data has been submitted") → soft-delete approval aktif lama → insert approval baru → commit.
-5. Response sukses: "created successfully" (teks lama dipertahankan).
+3. TX: UPDATE bersyarat ke SUBMIT (`ANY(SubmittableStatuses)`; 0 baris → rollback, "Data has been submitted") → soft-delete approval aktif lama → insert approval baru → commit.
+4. Response sukses: "created successfully" (teks lama dipertahankan).
 
 - Tidak ada notifikasi, GEFU, atau generate dokumen saat Submit. GEFU dibuat di tahap Approval.
-- User = header `useragent` (bukan claim JWT).
-- `change_date` = UTC.
+- User = header `useragent` (bukan claim JWT). `change_date` = UTC.
+
+## Send2Ayda
+
+`req.IsEnable` wajib sama dengan `is_enabled` di DB → menentukan jalur. Semua cek di service sebelum TX:
+`Get_AydaProposeStatus` tidak ada → "Data not found"; COMPLETED → "Data has been submitted"; `IsEnable != is_enabled` → "Bad Request".
+
+| Jalur | Syarat | Aksi (TX) |
+|---|---|---|
+| Aktifkan (`IsEnable=false`) | header `userrole` = comgen `ENABLING_SEND2AYDA` (saat ini `LoanOps Maker`); status apa pun kecuali COMPLETED | `is_enabled = true` |
+| Kirim (`IsEnable=true`) | `CanSend2Ayda` (hanya APPROVE), selain itu "Data has not been approved" | UPDATE bersyarat ke COMPLETED (`is_enabled = true AND ANY(SendableStatuses)`; 0 baris → rollback) → insert `ayda_info` per detail |
+
+- `is_enabled` tidak pernah dikembalikan ke `false` oleh kode (default dari DB).
+- Alasan jalur Aktifkan tidak wajib APPROVE: lihat Status Policy.
+- Notifikasi ke supervisor AYDA di controller masih di-comment.
 
 ## Known issues (belum diperbaiki)
 
-- `ApprovalAydaPropose` membuat file GEFU di dalam transaction (melanggar invariant 5).
+- `ApprovalAydaPropose` membuat file GEFU di dalam transaction (melanggar invariant 6).
 - `GetDataUser` (SkyCore) sinkron `.ToList()`, dipanggil per level approval.
 - `GetList_AydaPropose_Lelang`/`_Sukarela`: join `api.api_id = apd.apd_id` (seharusnya `apd.api_id`); controller pemanggil di-comment.
 - cci juga di-JOIN langsung di repository Attachment, Ayda, MRPK — belum lewat `CaseInfoRepository`.
+- Send2Ayda: role dari header `userrole` (dikirim FE), bukan claim JWT → bisa dipalsukan. Comgen `ENABLING_SEND2AYDA` tidak ada → NRE (500). Hanya 1 role (multi-role belum didukung).
 
 ## Related
-- [[projects/skyayda/decisions/0008-cci-lookup-terpisah-jalur-baca|ADR-0008]] · [[projects/skyayda/decisions/0009-submit-propose-update-bersyarat|ADR-0009]]
-- [[projects/skyayda/worklog/archive/2026-12-propose-submit-fix|Worklog perbaikan Submit (arsip)]]
+- [[projects/skyayda/decisions/0008-cci-lookup-terpisah-jalur-baca|ADR-0008]] · [[projects/skyayda/decisions/0009-submit-propose-update-bersyarat|ADR-0009]] · [[projects/skyayda/decisions/0010-propose-status-policy|ADR-0010]]
+- [[projects/skyayda/worklog/archive/2026-12-propose-submit-fix|Worklog perbaikan Submit (arsip)]] · [[projects/skyayda/worklog/archive/2026-12-propose-status-policy|Worklog ProposeStatusPolicy (arsip)]]
