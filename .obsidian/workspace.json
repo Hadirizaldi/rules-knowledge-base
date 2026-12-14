@@ -11,10 +11,14 @@
             "id": "4e90457b8f9dfb3c",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "projects/skyayda/decisions/0008-cci-lookup-terpisah-jalur-baca.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "0008-cci-lookup-terpisah-jalur-baca"
             }
           }
         ]
@@ -181,8 +185,18 @@
       "bases:Create new base": false
     }
   },
-  "active": "4e90457b8f9dfb3c",
+  "active": "6acbc38af442443d",
   "lastOpenFiles": [
+    "projects/skyayda/decisions/sedntsb5n",
+    "projects/skyayda/worklog/archive/2026-12-propose-submit-fix.md",
+    "projects/skyayda/decisions/sedAgcmpw",
+    "projects/skyayda/decisions/sedHjsE2y",
+    "projects/skyayda/propose-ayda/general-flow.md",
+    "projects/skyayda/propose-ayda",
+    "projects/skyayda/worklog/2026-12-propose-submit-fix.md",
+    "projects/skyayda/decisions/0009-submit-propose-update-bersyarat.md",
+    "projects/skyayda/decisions/0007-lock-create-per-apiid.md",
+    "projects/skyayda/decisions/0008-cci-lookup-terpisah-jalur-baca.md",
     "projects/skyayda/worklog/2026-12-internal-memo-preview-cache.md",
     "projects/skyayda/worklog/archive/2026-12-internal-memo-preview-cache.md",
     "projects/skyayda/worklog/wjX933Y4",
@@ -195,7 +209,6 @@
     "projects/skyayda/decisions/0006-nomor-surat-mrpk-reservasi.md.tmp.7312.620d4bafd502",
     "projects/skyayda/worklog/archive/2026-12-mrpk-open-items.md",
     "projects/skyayda/worklog/sedzDNKQL",
-    "projects/skyayda/decisions/0007-lock-create-per-apiid.md",
     "projects/skyayda/decisions/0007-lock-create-per-apiid.md.tmp.7312.3d06588c955d",
     "projects/skyayda/worklog/2026-12-mrpk-open-items.md",
     "projects/skyayda/_index.md",
@@ -208,17 +221,8 @@
     "technical/path-scoped/sql-standards-detail.md",
     "templates/adr-template.md",
     "personal/mentoring.md",
-    "personal/memory.md",
-    "personal/communication.md",
-    "learning/postgres-fdw-join-pushdown.md",
-    "languages/csharp/core.md",
-    "claude/CLAUDE.md",
-    "projects/skyayda/decisions/0001-generate-sebelum-transaction.md",
     "claude/skills/harvest-lessons",
     "claude/skills/vault-doc",
-    "claude/skills",
-    "projects/skyayda/decisions/sedxrn1P2",
-    "projects/skyayda/decisions/sedePi1GX",
     "Untitled.canvas"
   ]
 }
